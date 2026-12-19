@@ -3,19 +3,23 @@
 # Postman Zendesk Support Center
 
 The Zendesk Guide theme that powers the [Postman Support Center](https://support.postman.com).
-Internally referred to as the **post-zen** theme, it targets the Zendesk Guide Themes (v2)
-API and is maintained by the Postman Product Engineering team.
+Internally referred to as the **post-zen** theme, it targets the Zendesk Guide **Templating API
+v4** and is maintained by the Postman DXE team.
 
-The theme is composed of Handlebars templates, a single stylesheet, a JavaScript file
-(primarily for interactions), and a set of static assets.
+The theme is composed of Handlebars (Curlybars) templates, a single stylesheet, a JavaScript
+file (primarily for interactions), a set of static assets, and the vendored
+[Copenhagen](https://github.com/zendesk/copenhagen_theme) React bundles that render the new
+request form.
 
 ## Table of contents
 
 - [Project structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Local development](#local-development)
+- [Copenhagen bundles](#copenhagen-bundles)
 - [Code style](#code-style)
 - [Deployment](#deployment)
+- [Legacy v2 theme](#legacy-v2-theme)
 - [Security](#security)
 - [License](#license)
 
@@ -29,34 +33,37 @@ top-level files and folders:
 | [`templates/`](templates/) | Handlebars markup for each page type (home, article, section, search, etc.). |
 | [`style.css`](style.css) | All theme styles. |
 | [`script.js`](script.js) | Main theme script, used mainly for interactions. |
-| [`assets/`](assets/) | Static assets (images, fonts, scripts) served from the Zendesk CDN (`theme.zdassets.com`). |
-| [`manifest.json`](manifest.json) | Theme metadata and the settings exposed in the Zendesk theming UI. |
+| [`assets/`](assets/) | Static assets (fonts, plus the vendored Copenhagen `*-bundle.js` files) served from the Zendesk CDN. |
+| [`manifest.json`](manifest.json) | Theme metadata (including `api_version`) and the settings exposed in the Zendesk theming UI. |
 | [`settings/`](settings/) | Default files backing `file`-type variables declared in `manifest.json`. |
-| [`translations/`](translations/) | Localized strings used by the templates. |
+| [`translations/`](translations/) | Localized strings used by the settings panel. |
+| [`docs/`](docs/) | Deployment notes, including what changed from v2 to v4. |
 
 ### Templates
 
-Zendesk Guide renders markup with [Handlebars](https://handlebarsjs.com/). Each page type
-has its own template in [`templates/`](templates/).
+Zendesk Guide renders markup with Curlybars, a subset of [Handlebars](https://handlebarsjs.com/).
+Each page type has its own template in [`templates/`](templates/). Every page is server-rendered
+Handlebars except the **new request page**, which mounts Copenhagen's React form (see
+[Copenhagen bundles](#copenhagen-bundles)).
 
 ### Styles
 
 All styles live in [`style.css`](style.css) at the repository root. Templates and CSS can
-reference theme settings via Handlebars expressions (for example, `{{settings.brand_color}}`),
-which means the theme only renders correctly when served through Zendesk or ZAT — opening
-the files directly in a browser will not work.
+reference theme settings (for example `{{settings.brand_color}}` in templates, or
+`$homepage_background_image` in CSS), which means the theme only renders correctly when served
+through Zendesk or a local preview. Opening the files directly in a browser will not work.
 
 ### Assets
 
 Add images, fonts, and other static files to [`assets/`](assets/) and reference them from
-your CSS and templates. Assets are uploaded to the Zendesk CDN. See the Zendesk
-documentation on [theme assets](https://support.zendesk.com/hc/en-us/articles/115012399428)
-for details.
+your CSS and templates with the `{{asset 'file.ext'}}` helper. Assets are uploaded to the
+Zendesk CDN. See the Zendesk documentation on
+[theme assets](https://support.zendesk.com/hc/en-us/articles/115012399428) for details.
 
 ### Manifest
 
 [`manifest.json`](manifest.json) holds theme metadata and defines the settings that can be
-edited from the Zendesk theming UI. See the Zendesk docs on
+edited from the Zendesk theming UI. `api_version` must stay at `4`. See the Zendesk docs on
 [theme settings and the manifest](https://support.zendesk.com/hc/en-us/articles/115012547687).
 
 ### Settings
@@ -86,49 +93,54 @@ variable for a section background image:
 Zendesk will use the file named `background_image` in [`settings/`](settings/) as the
 default, and editors can upload their own from the settings panel.
 
+The React request form reads the color settings (`brand_color`, `text_color`, `link_color`,
+`hover_link_color`, `visited_link_color`, `background_color`) to theme its Zendesk Garden
+components, so changing them in the theming UI also restyles the form.
+
 ## Prerequisites
 
-- **Node.js** — the version pinned in [`.nvmrc`](.nvmrc) / the `engines` field of
-  [`package.json`](package.json). With [nvm](https://github.com/nvm-sh/nvm) installed, run
-  `nvm use`. Node is required for the formatting scripts; it is not required for the preview
-  itself.
-- **Ruby** — required by ZAT (see below). On macOS, the system Ruby may be too old; install a
-  current version with a version manager (e.g. [Homebrew](https://brew.sh): `brew install ruby`)
-  and ensure its `gem` binaries are on your `PATH`.
-- **Zendesk App Tools (ZAT)** — the CLI used to preview the theme:
-
-  ```bash
-  gem install zendesk_apps_tools
-  ```
-
-  See the [ZAT installation guide](https://developer.zendesk.com/documentation/apps/zendesk-app-tools-zat/installing-and-using-zat/)
-  for platform-specific instructions.
+- **Node.js** `>=22.12.0` (see the `engines` field of [`package.json`](package.json)). With
+  [nvm](https://github.com/nvm-sh/nvm): `npm run nvmrc && nvm use`.
 - **A Zendesk account** with theme/admin access and a Zendesk **API token**.
+
+[ZCLI](https://github.com/zendesk/zcli) (the Zendesk CLI) is installed as a dev dependency, so
+there is no Ruby requirement anymore.
 
 ## Local development
 
-Install dependencies and start a live preview:
+Install dependencies, authenticate once, and start a live preview:
 
 ```bash
 npm install
-npm run dev          # runs: zat theme preview
+npx zcli login -i    # one time: subdomain, email, API token (stored in the OS keychain)
+npm run dev          # runs: zcli themes:preview
 ```
 
-`zat theme preview` uploads your local files to a temporary preview slot and serves changes
-from a local server (default port `4567`) with live reload. To view the theme, open the
-preview URL printed in the terminal:
+`zcli themes:preview` serves your local files (default port `4567`) with live reload. To view
+the theme, open the preview URL in a browser:
 
 - **Start preview:** `https://<your-subdomain>/hc/admin/local_preview/start`
 - **Stop preview:** `https://<your-subdomain>/hc/admin/local_preview/stop`
 
 While preview mode is active, browse your Help Center normally and it will render your local
-[`templates/`](templates/), [`style.css`](style.css), and [`script.js`](script.js). Saving a
-file refreshes the preview automatically.
+[`templates/`](templates/), [`style.css`](style.css), [`script.js`](script.js), and
+[`assets/`](assets/). Saving a file refreshes the preview automatically. Template compile errors
+are reported in the terminal.
+
+`npm run restart` frees port `4567` if a previous preview is still running.
 
 ### Authentication
 
-ZAT reads credentials from a `.zat` file in the repository root (or prompts for them on
-first run). Create the file with **your own** Zendesk subdomain, email, and API token:
+`zcli login -i` stores your credentials in the OS keychain, so no secrets live in the repo.
+Use a Zendesk API token (not your account password), and revoke/rotate it immediately if it is
+ever exposed. ZCLI can also read `ZENDESK_SUBDOMAIN`, `ZENDESK_EMAIL`, and `ZENDESK_API_TOKEN`
+environment variables (useful in CI).
+
+### ZAT fallback
+
+The old Ruby-based preview still works as `npm run dev:zat` if you have
+[ZAT](https://developer.zendesk.com/documentation/apps/zendesk-app-tools-zat/installing-and-using-zat/)
+installed. It reads credentials from a gitignored `.zat` file in the repo root:
 
 ```json
 {
@@ -140,12 +152,56 @@ first run). Create the file with **your own** Zendesk subdomain, email, and API 
 
 > [!IMPORTANT]
 > The `.zat` file contains a secret and is listed in [`.gitignore`](.gitignore). **Never
-> commit it or share its contents.** Use a Zendesk API token (not your account password),
-> and revoke/rotate the token immediately if it is ever exposed.
+> commit it or share its contents.** Prefer `zcli login` for new setups.
+
+## Copenhagen bundles
+
+Templating API v4 removed the `{{request_form}}` helper. The new request page instead mounts
+the React + [Zendesk Garden](https://garden.zendesk.com/) form from Zendesk's
+[Copenhagen theme](https://github.com/zendesk/copenhagen_theme). We vendor only the prebuilt
+bundles that form needs, so there is no React or Rollup toolchain in this repo.
+
+**Pinned version: Copenhagen `v4.59.0`.**
+
+| File in `assets/` | Role |
+| --- | --- |
+| `new-request-form-bundle.js` | The form itself (`renderNewRequestForm`). |
+| `new-request-form-translations-bundle.js` | Form strings, loaded on demand. |
+| `ticket-fields-bundle.js` | Ticket field components. |
+| `wysiwyg-bundle.js` | Rich-text description editor, loaded on demand. |
+| `shared-bundle.js` | React, Garden, and shared utilities. |
+| `flash-notifications-bundle.js` | "Request submitted" style notifications after redirects. |
+| `es-module-shims.js` | Import-map polyfill for older browsers. |
+
+They are wired up in two places that **must stay in sync with the bundle version**:
+
+1. [`templates/document_head.hbs`](templates/document_head.hbs): the import map (which must
+   stay above every `<script type="module">`) and the flash-notifications block.
+2. [`templates/new_request_page.hbs`](templates/new_request_page.hbs): the
+   `renderNewRequestForm` props block, copied verbatim from Copenhagen.
+
+### Updating to a newer Copenhagen release
+
+```bash
+TAG=v4.59.0   # set to the new tag
+for f in new-request-form-bundle.js new-request-form-translations-bundle.js \
+         ticket-fields-bundle.js wysiwyg-bundle.js shared-bundle.js \
+         flash-notifications-bundle.js es-module-shims.js; do
+  curl -fsSL "https://raw.githubusercontent.com/zendesk/copenhagen_theme/$TAG/assets/$f" -o "assets/$f"
+done
+
+# Then compare the props block and the import map against upstream:
+curl -fsSL "https://raw.githubusercontent.com/zendesk/copenhagen_theme/$TAG/templates/new_request_page.hbs"
+curl -fsSL "https://raw.githubusercontent.com/zendesk/copenhagen_theme/$TAG/templates/document_head.hbs"
+```
+
+Re-copy the `<script type="module">` block into `new_request_page.hbs` if it changed, check
+that the bundles don't import a new module name that's missing from the import map, update the
+pinned version above, and test the full request flow in preview.
 
 ## Code style
 
-Formatting is enforced with [Prettier](https://prettier.io/) (config in
+Formatting uses [Prettier](https://prettier.io/) (config in
 [`.prettierrc.json`](.prettierrc.json)):
 
 ```bash
@@ -153,7 +209,10 @@ npm run prettier:verify   # check formatting
 npm run prettier:write    # apply formatting
 ```
 
-Please run `prettier:verify` before opening a pull request.
+Prettier's Handlebars parser (Glimmer) can't parse some Curlybars syntax (for example `../`
+context paths), so some templates currently fail the check. Don't mass-format templates. In
+particular, [`templates/header.hbs`](templates/header.hbs) is a generated navbar fragment and is
+excluded in [`.prettierignore`](.prettierignore).
 
 ## Deployment
 
@@ -162,11 +221,25 @@ Production deploys are handled by the
 which syncs the published branch to the live theme. Avoid editing the live theme directly in
 the Zendesk UI, as those changes are not tracked in this repository and can be overwritten.
 
+See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the step-by-step deploy, staging, and rollback
+process, and for what changed between the v2 and v4 themes.
+
+## Legacy v2 theme
+
+The last Templating API v2 version of this theme is preserved on the
+`archive/templating-api-v2` branch.
+
+Zendesk is
+[removing Templating APIs v1–v3](https://support.zendesk.com/hc/en-us/articles/11058580642202-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3):
+importing v1–v3 themes is blocked for all accounts from **March 1, 2027**, and remaining legacy
+themes are force-upgraded to v4 on **July 31, 2027** (the developer docs say August 3, 2027).
+After March 1, 2027 the v2 theme can't be re-imported, so it no longer works as a rollback target.
+
 ## Security
 
 This is a public repository. Please help keep it safe:
 
-- **Never commit secrets** — API tokens, credentials, or the `.zat` file. Review your diff
+- **Never commit secrets**: API tokens, credentials, or the `.zat` file. Review your diff
   before every commit.
 - **Do not include customer data** or internal-only information in templates, assets, or
   commit messages.
