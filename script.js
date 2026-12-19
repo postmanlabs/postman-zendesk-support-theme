@@ -508,40 +508,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* Desktop Navbar Animations
-   ***********************************************************************/
-
-  function getCookie(a) {
-    if (typeof document !== 'undefined') {
-      const b = document.cookie.match('(^|;)\\s*' + a + '\\s*=\\s*([^;]+)');
-      return b ? b.pop() : '';
-    }
-    return false;
-  }
-  const cookie = getCookie('getpostmanlogin');
-  // Checks if login cookie exists and changes link in uber-nav from 'sign in' to 'launch postman'.
-  // Hides 'register' button if signed in
-
-  if (cookie !== 'yes') {
-    const signInButton = document.querySelector('.nav-sign-in-button');
-    const signUpButton = document.querySelector('.nav-sign-up-button');
-    signInButton.classList.remove('d-none');
-    signInButton.setAttribute(
-      'href',
-      'https://identity.getpostman.com/login?continue=https%3A%2F%2Fgo.postman.co%2Fbuild',
-    );
-    signUpButton.classList.remove('d-none');
-    signUpButton.setAttribute(
-      'href',
-      'https://identity.getpostman.com/signup?continue=https%3A%2F%2Fgo.postman.co%2Fbuild',
-    );
-  } else {
-    const launchPostmanButton = document.querySelector('.nav-launch-postman-button');
-    launchPostmanButton.classList.remove('d-none');
-    launchPostmanButton.setAttribute('href', 'https://go.postman.co/build');
-  }
-
   /* Postman Status API
+   * Sign-in/sign-up/launch button wiring was removed here: those elements left
+   * the light DOM with the <postman-navbar> web component (3b131ff, 2026-08-19)
+   * and the null deref aborted everything below it.
    ***********************************************************************/
 
   function setStatusIcon(icon) {
@@ -552,7 +522,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   const statusResponse = document.getElementById('pm-status');
-  if (statusResponse !== null || undefined) {
+  // Guard StatusPage: if se-v2.js is blocked (ad blocker, consent), skip the
+  // widget instead of throwing and killing the navbar handlers below.
+  if (statusResponse && typeof StatusPage !== 'undefined') {
     let postmanStatusAPI = new StatusPage.page({ page: 'ms1frkqnsp7r' });
     postmanStatusAPI.status({
       success: function (data) {
@@ -576,16 +548,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* Navbar Global and Secondary
+  /* Secondary navbar (header.hbs "Support Center Secondary Navbar")
+   * Dormant in prod since 2026-08-19 because of the null deref above; QA the
+   * mobile overlay (body.menu-open) and dropdown slide when re-enabling.
    ***********************************************************************/
-  $('.mobile-icon-button_caret').bind('click', function () {
-    $('.icon-caret').toggleClass('open');
-  });
-
   // Brandon animations start
   $('#secondaryNav').on('click', function () {
     $('body').toggleClass('menu-open');
-    $('.nav-primary').toggleClass('activeMenu');
     $('.nav-secondary').toggleClass('activeMenu');
   });
 
@@ -600,20 +569,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   $('.dropdown').on('show.bs.dropdown', showBsDropdown);
   $('.dropdown').on('hide.bs.dropdown', hideBsDropdown);
-
-  function showTargetElement() {
-    const toggler = document.getElementById('secondaryNav').getAttribute('aria-expanded');
-    const toggleChevron = document.getElementById('navbar-chevron-icons');
-    if (toggler === 'false') {
-      toggleChevron.classList.remove('open');
-    } else {
-      toggleChevron.classList.add('open');
-    }
-  }
-  let secondaryNav = document.getElementById('secondaryNav');
-  secondaryNav.addEventListener('click', function (e) {
-    showTargetElement();
-  });
   //  animations finish
 });
 
