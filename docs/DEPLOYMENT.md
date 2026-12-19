@@ -18,7 +18,7 @@ after it.
 | `{{wysiwyg}}` editor | Legacy editor | CKEditor |
 | Requests list beta | `request_list_beta` setting + `{{request_list}}` | Removed (Handlebars list only) |
 | Local preview | `zat theme preview` (Ruby) | `zcli themes:preview` (Node, dev dependency) |
-| Credentials | Plaintext token in `.zat` | OS keychain via `zcli login -i` |
+| Credentials | Plaintext token in `.zat` | Browser OAuth via `zcli login -s postman`, stored in the OS keychain |
 | Node | `20.11.1` (prettier only) | `>=22.12.0` (ZCLI requires `>=20.17.0`) |
 | Import allowed until | Mar 1, 2027 | No end date announced |
 

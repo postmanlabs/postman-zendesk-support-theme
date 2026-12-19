@@ -101,7 +101,8 @@ components, so changing them in the theming UI also restyles the form.
 
 - **Node.js** `>=22.12.0` (see the `engines` field of [`package.json`](package.json)). With
   [nvm](https://github.com/nvm-sh/nvm): `npm run nvmrc && nvm use`.
-- **A Zendesk account** with theme/admin access and a Zendesk **API token**.
+- **A Zendesk account** with Guide admin access. An API token is only needed for the
+  environment-variable or ZAT fallbacks below.
 
 [ZCLI](https://github.com/zendesk/zcli) (the Zendesk CLI) is installed as a dev dependency, so
 there is no Ruby requirement anymore.
@@ -112,15 +113,15 @@ Install dependencies, authenticate once, and start a live preview:
 
 ```bash
 npm install
-npx zcli login -i    # one time: subdomain, email, API token (stored in the OS keychain)
-npm run dev          # runs: zcli themes:preview
+npx zcli login -s postman   # one time: browser sign-in (OAuth), session stored in the OS keychain
+npm run dev                 # runs: zcli themes:preview
 ```
 
-`zcli themes:preview` serves your local files (default port `4567`) with live reload. To view
-the theme, open the preview URL in a browser:
+`zcli themes:preview` serves your local files (default port `4567`) with live reload. When it
+prints `Ready`, open the URL it shows in a browser where you're signed in to Zendesk:
 
-- **Start preview:** `https://<your-subdomain>/hc/admin/local_preview/start`
-- **Stop preview:** `https://<your-subdomain>/hc/admin/local_preview/stop`
+- **Start preview:** `https://postman.zendesk.com/hc/admin/local_preview/start`
+- **Stop preview:** `https://postman.zendesk.com/hc/admin/local_preview/stop`
 
 While preview mode is active, browse your Help Center normally and it will render your local
 [`templates/`](templates/), [`style.css`](style.css), [`script.js`](script.js), and
@@ -131,10 +132,20 @@ are reported in the terminal.
 
 ### Authentication
 
-`zcli login -i` stores your credentials in the OS keychain, so no secrets live in the repo.
-Use a Zendesk API token (not your account password), and revoke/rotate it immediately if it is
-ever exposed. ZCLI can also read `ZENDESK_SUBDOMAIN`, `ZENDESK_EMAIL`, and `ZENDESK_API_TOKEN`
-environment variables (useful in CI).
+`zcli login -s postman` opens your browser, you sign in to Zendesk, and ZCLI stores the OAuth
+session in the OS keychain (it refreshes on its own). No secrets live in the repo. Check that
+you're logged in with `npx zcli profiles:list`, and sign out with `npx zcli logout`.
+
+Without a browser (CI, or if OAuth is blocked), ZCLI reads the `ZENDESK_SUBDOMAIN`,
+`ZENDESK_EMAIL`, and `ZENDESK_API_TOKEN` environment variables:
+
+```bash
+ZENDESK_SUBDOMAIN=postman ZENDESK_EMAIL=you@postman.com ZENDESK_API_TOKEN=<token> npm run dev
+```
+
+ZCLI marks API token auth as deprecated and prints a warning, but it still works. Use an API
+token (not your account password), keep it out of shared terminals and chat, and rotate it
+immediately if it's ever exposed.
 
 ### ZAT fallback
 
