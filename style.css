@@ -946,6 +946,13 @@ button.isDisabled {
   max-width: 650px;
 }
 
+/* Copenhagen v4 React request form (Zendesk Garden). Garden's theme maps our
+   color settings but not fonts, and its components set a system font stack at
+   class level. Inherit so fields match the Inter body font. */
+#new-request-form [data-garden-id] {
+  font-family: inherit;
+}
+
 .form-field ~ .form-field {
   margin-top: 25px;
 }
