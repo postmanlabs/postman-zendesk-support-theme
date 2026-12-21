@@ -6024,6 +6024,16 @@ input[type='search']::placeholder {
 	z-index: 2147483647;
 }
 
+/* Global <postman-navbar>: its mega-menu and mobile drawer hang below the bar,
+   over the sticky .nav-secondary (z-index 1020). The host had no stacking
+   context, so the shadow <nav> (z-index 55) lost and the panel showed behind
+   the Support Center bar. 1030 = Bootstrap's fixed layer: above sticky, below
+   modals (1050+). */
+postman-navbar {
+	position: relative;
+	z-index: 1030;
+}
+
 .nav-secondary {
 	backdrop-filter: blur(64px);
 	position: sticky;
