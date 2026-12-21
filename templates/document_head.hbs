@@ -81,15 +81,39 @@
   Copenhagen flash notifications (e.g. "request submitted" after the React form
   redirects). Placed AFTER the navbar: module scripts run in document order, so
   this keeps the ~770KB shared bundle from delaying navbar hydration.
+
+  DIVERGES FROM UPSTREAM: Copenhagen imports this on every page, which pulls the
+  shared bundle (~220KB gzipped: React + Garden) into every page view. Here it
+  only loads when one of two things is true:
+
+    1. A notification is pending. Writers call addFlashNotification, which
+       stores it in sessionStorage["HC_FLASH_NOTIFICATIONS"] just before a
+       redirect; the renderer shows it on the next page and deletes the key.
+    2. The request form is on the page (#new-request-form, new_request_page.hbs).
+       The renderer also mounts the ONLY listener for in-page notify() toasts
+       from new-request-form and ticket-fields. Without it, those toasts queue
+       and never show.
+
+  On a Copenhagen bump, re-check the storage key in shared-bundle.js. Any new
+  Copenhagen module that calls notify() needs its page added to this gate.
 --}}
 <script type="module">
-  import { renderFlashNotifications } from "flash-notifications";
+  let pending = false;
+  try {
+    pending = !!sessionStorage.getItem("HC_FLASH_NOTIFICATIONS");
+  } catch (e) {
+    // Storage blocked: addFlashNotification can't write either, so nothing to show.
+  }
 
-  const settings = {{json settings}};
-  const baseLocale = {{json help_center.base_locale}};
-  const locale = {{json help_center.locale}};
+  if (pending || document.getElementById("new-request-form")) {
+    import("flash-notifications").then(({ renderFlashNotifications }) => {
+      const settings = {{json settings}};
+      const baseLocale = {{json help_center.base_locale}};
+      const locale = {{json help_center.locale}};
 
-  renderFlashNotifications(settings, baseLocale, locale);
+      renderFlashNotifications(settings, baseLocale, locale);
+    });
+  }
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"

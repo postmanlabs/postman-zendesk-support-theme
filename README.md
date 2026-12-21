@@ -210,6 +210,12 @@ Re-copy the `<script type="module">` block into `new_request_page.hbs` if it cha
 that the bundles don't import a new module name that's missing from the import map, update the
 pinned version above, and test the full request flow in preview.
 
+**Flash notifications are gated, unlike upstream.** Copenhagen loads them on every page, which
+pulls `shared-bundle.js` (~220 KB gzipped) into every page view. `document_head.hbs` only loads
+them when `sessionStorage["HC_FLASH_NOTIFICATIONS"]` has something pending or the page has
+`#new-request-form`. On a bump, confirm that storage key still exists in `shared-bundle.js`, and
+add any new page whose bundles call `notify()` to the gate.
+
 ## Code style
 
 Formatting uses [Prettier](https://prettier.io/) (config in
