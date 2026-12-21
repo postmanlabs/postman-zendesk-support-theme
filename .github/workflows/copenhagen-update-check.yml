@@ -1,0 +1,72 @@
+# Weekly check for Copenhagen releases that touch what this theme vendors.
+# Quiet unless one of the 7 assets/*-bundle.js files or the 2 copied template
+# blocks changed upstream. Then it opens a draft PR with the new bundles, or an
+# issue if the org doesn't let Actions open PRs. Logic and checks live in
+# .github/scripts/check-copenhagen.sh, which also runs locally.
+#
+# Scheduled workflows only run from the default branch (develop). This repo is
+# public, so GitHub disables the schedule after 60 days with no repo activity;
+# re-enable it from the Actions tab if that happens.
+name: Copenhagen update check
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC
+  workflow_dispatch:
+    inputs:
+      pin:
+        description: "Compare from this tag instead of .copenhagen-version (testing, e.g. v4.57.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: copenhagen-update-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check upstream and stage updated bundles
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COPENHAGEN_PIN: ${{ inputs.pin }}
+        run: bash .github/scripts/check-copenhagen.sh --apply
+
+      - name: Open PR, or issue if Actions can't open PRs
+        if: steps.check.outputs.relevant == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.check.outputs.latest }}
+          BASE: ${{ github.ref_name }}
+          REPORT: ${{ runner.temp }}/copenhagen-report.md
+        run: |
+          branch="chore/copenhagen-$LATEST"
+          title="chore(copenhagen): update to $LATEST"
+
+          # One PR or issue per release tag. Closing one skips it until the next
+          # upstream release, which re-raises the changes (the compare is cumulative).
+          if [ -n "$(gh pr list --head "$branch" --state all --json number -q '.[].number')" ] ||
+             [ -n "$(gh issue list --search "\"$title\" in:title" --state all --json number -q '.[].number')" ]; then
+            echo "Already raised for $LATEST."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add assets .copenhagen-version
+          git commit -m "$title"
+          git push origin "$branch"
+
+          gh pr create --draft --base "$BASE" --head "$branch" --title "$title" --body-file "$REPORT" ||
+            gh issue create --title "$title" --body-file "$REPORT"

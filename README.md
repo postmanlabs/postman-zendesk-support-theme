@@ -172,7 +172,7 @@ the React + [Zendesk Garden](https://garden.zendesk.com/) form from Zendesk's
 [Copenhagen theme](https://github.com/zendesk/copenhagen_theme). We vendor only the prebuilt
 bundles that form needs, so there is no React or Rollup toolchain in this repo.
 
-**Pinned version: Copenhagen `v4.59.0`.**
+The pinned Copenhagen tag lives in [`.copenhagen-version`](.copenhagen-version).
 
 | File in `assets/` | Role |
 | --- | --- |
@@ -191,10 +191,36 @@ They are wired up in two places that **must stay in sync with the bundle version
 2. [`templates/new_request_page.hbs`](templates/new_request_page.hbs): the
    `renderNewRequestForm` props block, copied verbatim from Copenhagen.
 
-### Updating to a newer Copenhagen release
+### Getting notified of updates
+
+[`.github/workflows/copenhagen-update-check.yml`](.github/workflows/copenhagen-update-check.yml)
+runs every Monday. It compares `.copenhagen-version` with the latest Copenhagen release and stays
+quiet unless one of the 7 bundles above, or upstream's `new_request_page.hbs` /
+`document_head.hbs`, changed. When something did change, it opens a draft PR with the new bundles
+and a checklist. It also checks that the import map still covers every bundle import and that the
+`HC_FLASH_NOTIFICATIONS` key the flash gate relies on still exists. If Actions can't open PRs, it
+opens an issue instead.
+
+- **Skipping a release:** close its PR or issue. The next upstream release re-raises those changes,
+  since the check compares from the pinned tag.
+- **Manual run:** Actions tab, **Run workflow**. The optional `pin` input compares from an older
+  tag, which is handy for testing (close the PR it opens).
+- **Schedule pauses:** this repo is public, so GitHub disables the schedule after 60 days with no
+  repo activity. Re-enable it from the Actions tab.
+
+Locally:
 
 ```bash
-TAG=v4.59.0   # set to the new tag
+.github/scripts/check-copenhagen.sh            # report only
+.github/scripts/check-copenhagen.sh --apply    # also download bundles + bump the pin
+```
+
+### Updating to a newer Copenhagen release
+
+The weekly check does the download for you. To do it by hand:
+
+```bash
+TAG=vX.Y.Z   # the new tag; afterwards: echo "$TAG" > .copenhagen-version
 for f in new-request-form-bundle.js new-request-form-translations-bundle.js \
          ticket-fields-bundle.js wysiwyg-bundle.js shared-bundle.js \
          flash-notifications-bundle.js es-module-shims.js; do
