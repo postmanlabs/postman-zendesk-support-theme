@@ -1,4 +1,27 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta name="theme-color" content="#FF6C37" />
+
+{{!--
+  Social previews. Zendesk emits the page <title>, so no fixed <title> here
+  (a second one was ignored anyway). No og:url: a fixed home-page URL made
+  every shared article unfurl as the home page.
+--}}
+<meta property="article:publisher" content="https://www.facebook.com/getpostman/" />
+<meta property="og:site_name" content="Postman Support Center" />
+<meta property="og:title" content="Postman Support Center | Postman Support Center" />
+<meta property="og:image" content="https://voyager.postman.com/social-preview/postman-api-platform-social-preview-2.jpeg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:type" content="website" />
+<meta property="og:description" content="Support Center: Need help? Check out our FAQ, documentation or submit a request." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content="Postman" />
+<meta name="twitter:site" content="@getpostman" />
+<meta name="twitter:title" content="Postman Support Center | Postman Support Center" />
+<meta name="twitter:description" content="Support Center: Need help? Check out our FAQ, documentation or submit a request." />
+<meta name="twitter:image" content="https://voyager.postman.com/social-preview/postman-api-platform-social-preview-2.jpeg" />
+
 <link rel="preconnect" href="https://voyager.postman.com" crossorigin />
 <!-- Postman fonts: Inter, Degular Display, IBM Plex Mono (not redistributed in this repo) -->
 <link rel="stylesheet" href="https://voyager.postman.com/font/fonts.css" />
@@ -40,12 +63,119 @@
   src="https://global-navbar-footer.postman-account2009.workers.dev/3.1.1/global-navbar-footer.hydrate.js"
   integrity="sha384-SnMyTBqWOjUT5I2ix9KCBpii76H1i3NK301lQUpji0rSRTCV9ZfkeoCoTqYlD566"
   crossorigin="anonymous"></script>
-<script type="module">
-  import { renderFlashNotifications } from "flash-notifications";
+{{!--
+  Copenhagen flash notifications ("request submitted" after a redirect, and
+  in-page toasts from the React modules).
 
-  const settings = {{json settings}};
-  const baseLocale = {{json help_center.base_locale}};
-  const locale = {{json help_center.locale}};
+  DIVERGES FROM UPSTREAM: Copenhagen imports this on every page, which pulls
+  the shared bundle (~220KB gzipped: React + Garden) into every page view.
+  Here it loads only when:
+    1. a notification is pending in sessionStorage["HC_FLASH_NOTIFICATIONS"]
+       (addFlashNotification writes it just before a redirect), or
+    2. the page mounts a Copenhagen React module. renderFlashNotifications
+       also mounts the only listener for their in-page notify() toasts.
+  Case 2 is detected from the page's inline module imports, so new Copenhagen
+  pages are covered without template changes. On a Copenhagen update,
+  re-check the storage key in src/modules/shared and the module list below.
+--}}
+<script type="module" data-flash-gate>
+  const MODULES = /from\s+["'](new-request-form|request-list|service-catalog|approval-requests)["']/;
 
-  renderFlashNotifications(settings, baseLocale, locale);
+  let pending = false;
+  try {
+    pending = !!sessionStorage.getItem("HC_FLASH_NOTIFICATIONS");
+  } catch (e) {
+    // Storage blocked: addFlashNotification can't write either.
+  }
+
+  const mountsModule = [...document.querySelectorAll('script[type="module"]:not([src]):not([data-flash-gate])')]
+    .some((script) => MODULES.test(script.textContent));
+
+  if (pending || mountsModule) {
+    import("flash-notifications").then(({ renderFlashNotifications }) => {
+      const settings = {{json settings}};
+      const baseLocale = {{json help_center.base_locale}};
+      const locale = {{json help_center.locale}};
+
+      renderFlashNotifications(settings, baseLocale, locale);
+    });
+  }
 </script>
+
+{{!--
+  Third-party integrations, carried over from the pre-Copenhagen theme.
+  Bootstrap, jQuery and Font Awesome are gone; nothing here depends on them.
+  Transcend (consent) loads from assets/postman-vendor.js and gates the
+  pixels that file loads. Facebook, LinkedIn and Google Ads load here
+  before it, as they did before; moving them behind Transcend is a privacy
+  team decision.
+--}}
+
+<!-- Postman status (src/postman/status.js) -->
+<script src="https://cdn.statuspage.io/se-v2.js" defer></script>
+
+<!-- Facebook Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '402119569597383');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=402119569597383&ev=PageView&noscript=1"
+/></noscript>
+
+<!-- LinkedIn Insight Tag -->
+<script>
+_linkedin_partner_id = "4496132";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script>
+<script>
+(function(l) {
+if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}
+var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=4496132&fmt=gif" />
+</noscript>
+
+<!-- Google Ads (gtag) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-821881030"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-821881030');
+</script>
+
+<!-- GigaML chat widget -->
+<script>
+  window.CHAT_WIDGET_CONFIG = {
+    agent_template_id: "agent_template_31b1be89-1135-4dbb-ba80-45367eee74e5",
+    company_name: "Postman",
+    tagline: "Ready when you are.",
+    primary_color: "#FF6C37",
+    primary_text_color: "#fff",
+    secondary_color: "rgb(245 245 245)",
+    secondary_text_color: "#000000",
+    position: "bottom-right",
+    icon_url: "https://voyager.postman.com/logo/postman-logo-icon-orange.svg",
+    org_id: "YOUR_ORG_ID" // Optional (kept as-is from the previous theme)
+  };
+</script>
+<script src="https://widget.gigaml.com/inject-gigaml.js" defer></script>
+
+<!-- Postman analytics: PMT, Transcend, Segment, pixels -->
+<script src="{{asset 'postman-vendor.js'}}" defer></script>

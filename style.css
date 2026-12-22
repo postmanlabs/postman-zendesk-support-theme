@@ -5071,3 +5071,77 @@ postman-navbar {
     width: 90%;
   }
 }
+
+/***** Postman widgets: status line and alert banner *****/
+.icon-indicator {
+  display: inline-block;
+  margin-inline-end: 8px;
+  vertical-align: -2px;
+}
+.icon-indicator.status-green {
+  color: #26b47f;
+}
+.icon-indicator.status-yellow {
+  color: #ffb400;
+}
+.icon-indicator.status-red {
+  color: #ed4848;
+}
+.icon-indicator.status-blue {
+  color: #097bed;
+}
+
+.ns-box {
+  background-color: #e7f0ff;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.ns-box a {
+  color: #0265d2;
+}
+.ns-box p {
+  margin: 0;
+}
+
+.ns-box-inner {
+  color: #212121;
+  font-size: 14px;
+  margin: auto;
+  padding: 12px 48px;
+  text-align: center;
+}
+
+.ns-close {
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 24px;
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  width: 24px;
+}
+.ns-close:hover, .ns-close:focus-visible {
+  background-color: #e6e6e6;
+}
+.ns-close:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px $brand_color;
+}
+.ns-close::before, .ns-close::after {
+  background: #6b6b6b;
+  content: "";
+  height: 60%;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  width: 2px;
+}
+.ns-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.ns-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
