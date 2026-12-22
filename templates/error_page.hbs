@@ -1,19 +1,21 @@
-<section class="section-container">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-5 col-12 m-auto">
-                <h1 class="mb-4">Whoops! Looks like you’re not signed in</h1>
-                <p class="subtitle mb-4">
-                    Please sign in to submit a request or reach out to us via email.
-                </p>
-                    <a class="button secondary-button" href="https://identity.getpostman.com/login?continue=https%3A%2F%2Fgo.postman.co%2Fbuild">Sign In</a>
-                    <a class="primary-button" href="mailto:help@postman.com">Contact support</a>   
-            </div>
-            <div class="col-lg-7 col-12 mt-md-5">
-                <img class="img-fluid"
-                    src="https://voyager.postman.com/illustration/communication-postmanaut-laptop-postman-illustration.svg"
-                    alt="Postman astronaut typing on laptop. Illustration." />
-            </div>
-        </div>
-    </div>
-</section>
+<div class="container-divider"></div>
+<div id="main-content" class="error-page">
+  <h1>{{t 'oops'}}</h1>
+
+  {{#is error 'unauthorized'}}
+    <h2>{{link 'sign_in'}}</h2>
+  {{/is}}
+
+  {{#is error 'forbidden'}}
+    <h2>{{t 'not_authorized'}}</h2>
+  {{/is}}
+
+  {{#is error 'not_found'}}
+    <h2>{{t 'nonexistent_page'}}</h2>
+    <p>{{t 'mistyped_address_or_moved_page'}}</p>
+  {{/is}}
+
+  {{#link 'help_center'}}
+    {{t 'back_to_homepage'}}
+  {{/link}}
+</div>

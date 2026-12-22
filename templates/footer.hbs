@@ -1,29 +1,25 @@
-{{!--
-  Shared global footer: www-next's Footer, shipped as <postman-footer> by
-  postman-eng/marketing-global-navbar-footer. The hydrate bundle in
-  document_head.hbs registers it (same pinned version as <postman-navbar>) and
-  it client-mounts here. Shadow DOM keeps its styles isolated from Bootstrap
-  and style.css. It renders its own copyright year.
+<footer class="footer">
+  <div class="footer-inner">
+    {{#link 'help_center'}}{{help_center.name}}{{/link}}
 
-  The component renders no consent control, so the Transcend "Do Not Sell"
-  button is slotted in; the footer styles it via `.bottom ::slotted(button)`.
---}}
-<postman-footer locale="en">
-  <button
-    slot="privacy"
-    type="button"
-    onclick="handleDoNotSellClick()"
-    aria-label="Read more about how Postman collects, uses, and shares your information">
-    Do Not Sell or Share My Personal Information
-  </button>
-</postman-footer>
-<script>
-  // Privacy consent manager (Transcend is loaded by script.js)
-  function handleDoNotSellClick() {
-    if (typeof window !== 'undefined' && window.transcend) {
-      window.transcend.showConsentManager({ viewState: 'DoNotSellExplainer' });
-    } else {
-      console.warn('Transcend consent manager not available');
-    }
-  }
-</script>
+    <div class="footer-language-selector">
+      {{#if alternative_locales}}
+        <div class="dropdown language-selector">
+          <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            {{current_locale.name}}
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+          </button>
+          <span class="dropdown-menu dropdown-menu-end" role="menu">
+            {{#each alternative_locales}}
+              <a href="{{url}}" dir="{{direction}}" rel="nofollow" role="menuitem">
+                {{name}}
+              </a>
+            {{/each}}
+          </span>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+</footer>

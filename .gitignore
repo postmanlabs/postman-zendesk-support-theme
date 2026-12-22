@@ -1,7 +1,16 @@
 .sass-cache/
 style.css.map
 node_modules/
-.zat
-.DS_Store
-CLAUDE.local.md
-.nvmrc
+.a11yrc.json
+*.DS_Store
+coverage/
+.idea/
+
+# yarn
+.yarn/*
+!.yarn/cache
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

@@ -2,35 +2,41 @@
 
 <section class="section hero community-hero">
   <h2 class="visibility-hidden">{{ t 'search'}}</h2>
+  <div class="hero-inner">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
+      <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
+      <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
+    </svg>
+    {{search submit=false class='search search-full' scoped=settings.scoped_community_search}}
+  </div>
 </section>
 
-<section class="section-container">
 <div class="container">
-  <div class="row mb-2">
-    <div class="col-12">
-      <div class="breadcrumbs-nav">
-        {{breadcrumbs}}
-      </div>
-    </div>
+  <div class="sub-nav">
+    {{breadcrumbs}}
   </div>
+
   <header class="page-header community-header">
       <span class="dropdown">
-          <button class="dropdown-toggle" aria-haspopup="true">
+          <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
             <h2 class="title">
               {{t 'community_topics'}}
             </h2>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
           </button>
         <span class="dropdown-menu" role="menu">
-          {{#link 'topics' role='menuitem' selected='true'}}
+          {{#link 'topics' role='menuitemradio' aria-checked='true'}}
             {{t 'show_topics'}}
           {{/link}}
-          {{#link 'posts' role='menuitem'}}
+          {{#link 'posts' role='menuitemradio'}}
             {{t 'show_all_posts'}}
           {{/link}}
         </span>
       </span>
     <span class="post-to-community">
-      {{link 'new_post' class='button secondary-button'}}
+      {{link 'new_post' class='button button-large'}}
     </span>
   </header>
 
@@ -45,6 +51,7 @@
            <a href="{{url}}" class="blocks-item-link">
              <span class="blocks-item-title">
                {{name}}
+
                {{#if internal}}
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" class="icon-lock" title="{{t 'internal'}}">
                   <rect width="12" height="9" x="2" y="7" fill="currentColor" rx="1" ry="1"/>
@@ -61,9 +68,8 @@
         </li>
       {{/each}}
     </ul>
-    </div>
   </div>
-</section>
+
   {{pagination}}
 
   {{#if featured_posts}}
@@ -81,25 +87,14 @@
     </section>
   {{/if}}
 
-  <section class="section-container-body community-activity activity">
-    <div class="container">
-      <div class="row">
-        <div class="col-12 text-center">
-          {{#if help_center.community_enabled}}
-            {{recent_activity scope='community'}}
-          {{/if}}
-        </div>
-      </div>
-    </div>
+  <section class="community-activity activity">
+    {{#if help_center.community_enabled}}
+      {{recent_activity scope='community'}}
+    {{/if}}
   </section>
 
-  <section class="section-container-body container community-footer">
-        <div class="container">
-          <div class="row">
-            <div class="col-12 text-center">
-        <h2 class="community-footer-title">{{t 'suggest_new_post'}}</h2>
-        {{link 'new_post' class='button secondary-button'}}
-       </div>
-      </div>
-    </div>
+  <section class="container community-footer">
+    <h2 class="community-footer-title">{{t 'suggest_new_post'}}</h2>
+    {{link 'new_post' class='button button-large'}}
   </section>
+</div>

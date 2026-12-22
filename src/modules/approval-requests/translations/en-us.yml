@@ -1,0 +1,431 @@
+#
+# This file is used for the internal Zendesk translation system, and it is generated from the extract-strings.mjs script.
+# It contains the English strings to be translated, which are used for generating the JSON files containing the translation strings
+# for each language.
+#
+# If you are building your own theme, you can remove this file and just load the translation JSON files, or provide
+# your translations with a different method.
+#
+
+title: "Copenhagen Theme Approval requests"
+packages:
+  - "approval-requests"
+parts:
+  - translation:
+      key: "approval-requests.request.ticket-details.header"
+      title: "Header for the ticket details section displayed on the individual approval request page"
+      screenshot: "https://drive.google.com/file/d/1-mngvtPAewxxavZdD5s9XZrIUgtGW4Vj/view?usp=drive_link"
+      value: "Ticket details"
+  - translation:
+      key: "approval-requests.request.ticket-details.requester"
+      title: "Label for the person who submitted the ticket associated with the approval request"
+      screenshot: "https://drive.google.com/file/d/14qPWuPcsMFDC6J_HhOBbNlI9hBeLMKA-/view?usp=sharing"
+      value: "Requester"
+  - translation:
+      key: "approval-requests.request.ticket-details.id"
+      title: "Label for the unique identifier of the ticket associated with the approval request"
+      screenshot: "https://drive.google.com/file/d/1IJdg-vXQAUtcgS-JWWwgVOyRg5IO8Cey/view?usp=drive_link"
+      value: "ID"
+  - translation:
+      key: "approval-requests.request.ticket-details.priority"
+      title: "Label for the priority of the ticket associated with the approval request"
+      screenshot: "https://drive.google.com/file/d/1rB8uGfpnaDXGATBlsNyRdbntZKvS4BeW/view?usp=sharing"
+      value: "Priority"
+  - translation:
+      key: "approval-requests.request.ticket-details.priority_low"
+      title: "Low priority level for a ticket associated with an approval request"
+      screenshot: "https://drive.google.com/file/d/1-RB1gY755d5Ffr_1rirtajAk1wxnmC_L/view?usp=sharing"
+      value: "Low"
+  - translation:
+      key: "approval-requests.request.ticket-details.priority_normal"
+      title: "Normal priority level for a ticket associated with an approval request"
+      screenshot: "https://drive.google.com/file/d/1WYuPkB_Ju-CcfjX4E6R3cY8plXMhfzu5/view?usp=sharing"
+      value: "Normal"
+  - translation:
+      key: "approval-requests.request.ticket-details.priority_high"
+      title: "High priority level for a ticket associated with an approval request"
+      screenshot: "https://drive.google.com/file/d/17M5eebl-XR_Z8mrF5VNwkRSOCH8qbPqQ/view?usp=sharing"
+      value: "High"
+  - translation:
+      key: "approval-requests.request.ticket-details.priority_urgent"
+      title: "Urgent priority level for a ticket associated with an approval request"
+      screenshot: "https://drive.google.com/file/d/1PsUJkvvePPAL7GuEXLiV6AeRSleu9lib/view?usp=sharing"
+      value: "Urgent"
+  - translation:
+      key: "approval-requests.request.ticket-details.checkbox-value.yes"
+      title: "Value representing true for a checkbox custom field"
+      screenshot: "https://drive.google.com/file/d/1Vk8x7k2DzF7t9DT5Q-KfmEbCZRmFOBeE/view?usp=drive_link"
+      value: "Yes"
+  - translation:
+      key: "approval-requests.request.ticket-details.checkbox-value.no"
+      title: "Value representing false for a checkbox custom field"
+      screenshot: "https://drive.google.com/file/d/1AiuLQXnW6qELTJtIFQX0JaBCA7zViMXA/view?usp=drive_link"
+      value: "No"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.header"
+      title: "Header for the attachments section displayed in the ticket details card on the individual approval request page"
+      screenshot: "https://drive.google.com/file/d/1MJLIaKbs7Wqqd7XxrYGuDMht-b0anFUO/view?usp=sharing"
+      value: "Attachments"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.added-by-tooltip"
+      title: "Tooltip shown when hovering a ticket attachment file name - {{addedBy}} is the name of the person who added the file, {{addedDate}} is the formatted date it was added (e.g. 'Dec 09, 2026') and {{fileSize}} is the formatted file size (e.g. '2.94 MB')"
+      screenshot: "https://drive.google.com/file/d/1GAabN476xsOSTHOv1kqUeGMTSoGcH0Iv/view?usp=sharing"
+      value: "Added by {{addedBy}} on {{addedDate}}. File size {{fileSize}}."
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.preview-file"
+      title: "Label for the action that opens a preview of a ticket attachment file"
+      screenshot: "https://drive.google.com/file/d/1s8akP1uKKLrwrynFuc_1ZvFTagRLx3h1/view?usp=sharing"
+      value: "Preview file"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.preview-file-aria-label"
+      title: "[A11Y] Hidden accessibility label for the preview action of a ticket attachment file"
+      value: "Preview file: {{fileName}}"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.download-file"
+      title: "Label for the action that downloads a ticket attachment file"
+      screenshot: "https://drive.google.com/file/d/1_Aztq0qIcYrQ9nScqWuDIG5n7gMTgF4k/view?usp=sharing"
+      value: "Download file"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.download-file-aria-label"
+      title: "[A11Y] Hidden accessibility label for the download action of a ticket attachment file"
+      value: "Download file: {{fileName}}"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.blocked-file"
+      title: "Label shown instead of the preview and download actions for a ticket attachment file that was found to contain malware"
+      screenshot: "https://drive.google.com/file/d/12P92u32nqm-D4QE2Tndt4I_CeJD1JZEK/view?usp=sharing"
+      value: "Blocked"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.blocked-file-tooltip"
+      title: "Tooltip explaining why the preview and download actions are unavailable for a ticket attachment file that was found to contain malware"
+      screenshot: "https://drive.google.com/file/d/12P92u32nqm-D4QE2Tndt4I_CeJD1JZEK/view?usp=sharing"
+      value: "This file is unavailable because malware was detected"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more.one"
+      title: "Text for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      screenshot: "https://drive.google.com/file/d/1cX2WEvCDG567KT2yJCCd2xQdmf2MeE1h/view?usp=sharing"
+      value: "+{{count}} more"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more.two"
+      title: "Text for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      screenshot: "https://drive.google.com/file/d/1bV7LV27jclga7i1CGg2C-QcuF1r1llYT/view?usp=sharing"
+      value: "+{{count}} more"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more.few"
+      title: "Text for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      screenshot: "https://drive.google.com/file/d/1bV7LV27jclga7i1CGg2C-QcuF1r1llYT/view?usp=sharing"
+      value: "+{{count}} more"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more.many"
+      title: "Text for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      screenshot: "https://drive.google.com/file/d/1bV7LV27jclga7i1CGg2C-QcuF1r1llYT/view?usp=sharing"
+      value: "+{{count}} more"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more.other"
+      title: "Text for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      screenshot: "https://drive.google.com/file/d/1bV7LV27jclga7i1CGg2C-QcuF1r1llYT/view?usp=sharing"
+      value: "+{{count}} more"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-less"
+      title: "Text for the expander that collapses ticket attachment files back to the first four"
+      screenshot: "https://drive.google.com/file/d/1t-hJcrVHzUT8L52r6XOmuavlmLh-APiz/view?usp=sharing"
+      value: "Show less"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-less-aria-label"
+      title: "[A11Y] Hidden accessibility label for the expander that collapses ticket attachment files back to the first four"
+      value: "Show fewer attachments"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more-aria-label.one"
+      title: "[A11Y] Hidden accessibility label for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      value: "Show {{count}} more attachments"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more-aria-label.two"
+      title: "[A11Y] Hidden accessibility label for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      value: "Show {{count}} more attachments"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more-aria-label.few"
+      title: "[A11Y] Hidden accessibility label for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      value: "Show {{count}} more attachments"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more-aria-label.many"
+      title: "[A11Y] Hidden accessibility label for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      value: "Show {{count}} more attachments"
+  - translation:
+      key: "approval-requests.request.ticket-details.attachments.show-more-aria-label.other"
+      title: "[A11Y] Hidden accessibility label for the expander that reveals ticket attachment files beyond the first four - {{count}} is the number of hidden files"
+      value: "Show {{count}} more attachments"
+  - translation:
+      key: "approval-requests.request.approval-request-details.header"
+      title: "Header for the approval request section displayed on the individual approval request page"
+      screenshot: "https://drive.google.com/file/d/1fteldN_Z4yTgd7UPzQi0xYv8TTPJxX9c/view?usp=drive_link"
+      value: "Approval request details"
+  - translation:
+      key: "approval-requests.request.approval-request-details.sent-by"
+      title: "Label for the person who submitted the approval request - Subject: 'approval request'"
+      screenshot: "https://drive.google.com/file/d/1-RFlHvEdegvChs6TuVTXxx6ubeSab-hc/view?usp=drive_link"
+      value: "Sent by"
+  - translation:
+      key: "approval-requests.request.approval-request-details.sent-by-action-flow"
+      title: "Value shown as the sender when the approval request was created by an action flow instead of a user"
+      screenshot: "https://drive.google.com/file/d/1zhm7qIpCcRH0lAKZylg7INwiIyTBXw4O/view?usp=drive_link"
+      value: "Action flow"
+  - translation:
+      key: "approval-requests.request.approval-request-details.sent-by-api"
+      title: "Value shown as the sender when the approval request was created by API instead of a user"
+      screenshot: "https://drive.google.com/file/d/1qHhChYV3t_Q_T4vhyBygkhMfnWwtoSUA/view?usp=sharing"
+      value: "API"
+  - translation:
+      key: "approval-requests.request.approval-request-details.sent-on"
+      title: "Label for the date that the approval request was submitted - Subject: 'approval request'"
+      screenshot: "https://drive.google.com/file/d/1Kmy-XgNfCE5dgh-oipsc1P_sZ3gmvjD6/view?usp=drive_link"
+      value: "Sent on"
+  - translation:
+      key: "approval-requests.request.approval-request-details.approver"
+      title: "Label for the individual assigned to review and approve the request"
+      screenshot: "https://drive.google.com/file/d/1VnGlaQE9sSsKqwY3iKZn-AiJK8RnfUL8/view?usp=drive_link"
+      value: "Approver"
+  - translation:
+      key: "approval-requests.request.approval-request-details.status"
+      title: "Label for the current status of the approval request"
+      screenshot: "https://drive.google.com/file/d/11G6qZpoQoMzyEUxncBo4RovT93thSuXx/view?usp=drive_link"
+      value: "Status"
+  - translation:
+      key: "approval-requests.request.approval-request-details.comment"
+      title: "Noun - Label for the decision comment on an approval request"
+      screenshot: "https://drive.google.com/file/d/1j9IzjnAa1AVXzWq6r4x4QcaQN-Y64lM5/view?usp=drive_link"
+      value: "Comment"
+  - translation:
+      key: "approval-requests.request.approval-request-details.decided"
+      title: "Label for the decision date on an approval request - Subject: 'approval request'"
+      screenshot: "https://drive.google.com/file/d/1xpM_3Rt3hCD8aE-U7mEbL0Sh5dsC0ScN/view?usp=drive_link"
+      value: "Decided"
+  - translation:
+      key: "approval-requests.request.approval-request-details.via-slack"
+      title: "Text indicating the decision was made via Slack. {{date}} is the formatted decision date (e.g. 'January 15, 2025')."
+      screenshot: "https://drive.google.com/file/d/1kccCR9hkZJ1XBWPieOmF7-D5IfdjnUuF/view?usp=sharing"
+      value: "{{date}} via Slack"
+  - translation:
+      key: "approval-requests.request.approval-request-details.via-zendesk"
+      title: "Text indicating the decision was made via Zendesk. {{date}} is the formatted decision date (e.g. 'January 15, 2025')."
+      screenshot: "https://drive.google.com/file/d/18QElSP6O0TQQeHrTSMSVmmWee-P8OScu/view?usp=sharing"
+      value: "{{date}} via Zendesk"
+  - translation:
+      key: "approval-requests.request.approval-request-details.withdrawn-on"
+      title: "Label for the withdrawn date on an approval request - Subject: 'approval request'"
+      screenshot: "https://drive.google.com/file/d/1hkgy-71WFkLQnZ0PmEHFaWhfnuguiUmv/view?usp=drive_link"
+      value: "Withdrawn on"
+  - translation:
+      key: "approval-requests.request.approval-request-details.previous-decision"
+      title: "Label in approval request details component"
+      screenshot: "https://drive.google.com/file/d/1R55CIlKhowOKZ9J22ChB81qiMz2NifYO/view?usp=drive_link"
+      value: "Previous decision"
+  - translation:
+      key: "approval-requests.request.approver-actions.approve-request"
+      title: "Label for the approve request button to begin approving an approval request"
+      screenshot: "https://drive.google.com/file/d/1uWDMNa7cfF2EdD5HpDxcTVHTa6M07v81/view?usp=drive_link"
+      value: "Approve request"
+  - translation:
+      key: "approval-requests.request.approver-actions.deny-request"
+      title: "Label for the deny request button to begin denying an approval request"
+      screenshot: "https://drive.google.com/file/d/1sEO2wxGJU6Jz1ZClBvkYDTXCXT9yqsGZ/view?usp=drive_link"
+      value: "Deny request"
+  - translation:
+      key: "approval-requests.request.approver-actions.denial-reason-label"
+      title: "Label for the input box where the reason for denying an approval request is provided"
+      screenshot: "https://drive.google.com/file/d/1WZx7DbwkudNbNYMIEwF56npryQGIpsG7/view?usp=drive_link"
+      value: "Reason for denial* (Required)"
+  - translation:
+      key: "approval-requests.request.approver-actions.denial-reason-validation"
+      title: "Validation message shown when attempting to deny an approval request without a reason for denial"
+      screenshot: "https://drive.google.com/file/d/1-wo8BGxMuV6bHD7mjlX8Lm3OTc_9RyFz/view?usp=drive_link"
+      value: "Enter a reason for denial"
+  - translation:
+      key: "approval-requests.request.approver-actions.additional-note-label"
+      title: "Label for the input box where the additional note when approving an approval request is provided"
+      screenshot: "https://drive.google.com/file/d/1gacesWd8MkyIY6UXvQSatv2ok67ZhbKk/view?usp=drive_link"
+      value: "Additional note"
+  - translation:
+      key: "approval-requests.request.approver-actions.submit-approval"
+      title: "Label for the submit approval button when approving an approval request"
+      screenshot: "https://drive.google.com/file/d/12C2F8zoCD_nMU-jSeu4kaMWwTeJNE3HJ/view?usp=drive_link"
+      value: "Submit approval"
+  - translation:
+      key: "approval-requests.request.approver-actions.submit-denial"
+      title: "Label for the submit denial button when denying an approval request"
+      screenshot: "https://drive.google.com/file/d/153Idb3CgJ_eFfWxLE4esAdB0DceOH8gj/view?usp=drive_link"
+      value: "Submit denial"
+  - translation:
+      key: "approval-requests.request.approver-actions.cancel"
+      title: "Label for the cancel button when approving or denying an approval request"
+      screenshot: "https://drive.google.com/file/d/1TjjF7CrDr-VYbZ-rpGs0pLCersevq9uL/view?usp=drive_link"
+      value: "Cancel"
+  - translation:
+      key: "approval-requests.request.notification.denial-submitted"
+      title: "Notification message shown when the denial of an approval request was submitted"
+      screenshot: "https://drive.google.com/file/d/1_Af2Xi2l6kcKI9QmFFQxH3SvI_Eaarg5/view?usp=drive_link"
+      value: "Denial submitted"
+  - translation:
+      key: "approval-requests.request.notification.approval-submitted"
+      title: "Notification message shown when the approval of an approval request was submitted"
+      screenshot: "https://drive.google.com/file/d/16BOEFXrbM29me3KdGgROerXXO5ns-7oh/view?usp=drive_link"
+      value: "Approval submitted"
+  - translation:
+      key: "approval-requests.list.header"
+      title: "Header for the approval requests list page"
+      screenshot: "https://drive.google.com/file/d/1MUj23YI3kUT-Udmh1LA0rt85-q078SMj/view?usp=drive_link"
+      value: "Approval requests"
+  - translation:
+      key: "approval-requests.list.search-placeholder"
+      title: "Placeholder for the search dropdown on the approval requests list page"
+      screenshot: "https://drive.google.com/file/d/10Mdnw0YkIq3w4CjdDOSD9efAAxDapzYr/view?usp=drive_link"
+      value: "Search approval requests"
+  - translation:
+      key: "approval-requests.list.no-requests"
+      title: "Text to convey that no approval requests exist on the approval requests list page."
+      screenshot: "https://drive.google.com/file/d/1rrZ1MZKAsY7mNo89McYaZNwEB5pDjKtk/view?usp=sharing"
+      value: "No approval requests found."
+  - translation:
+      key: "approval-requests.list.status-dropdown.label"
+      title: "Label for the status dropdown on the approval requests list page"
+      screenshot: "https://drive.google.com/file/d/18_4fS0yROAMC1yVdDYLfYvjKWeUdWCDH/view?usp=drive_link"
+      value: "Status:"
+      obsolete: "2025-05-24"
+  - translation:
+      key: "approval-requests.list.status-dropdown.label_v2"
+      title: "Label for the status dropdown on the approval requests list page"
+      screenshot: "https://drive.google.com/file/d/1T7BGzFgCWC74RIoUBBZ8tZzAvcksIw1r/view?usp=drive_link"
+      value: "Status"
+  - translation:
+      key: "approval-requests.list.status-dropdown.any"
+      title: "Label for any dropdown option within the status dropdown on the approval requests list page - Subject: 'status'"
+      screenshot: "https://drive.google.com/file/d/1dIURRxQu-EkQD9f1U0gKj_4mIBqBSRz3/view?usp=drive_link"
+      value: "Any"
+  - translation:
+      key: "approval-requests.list.table.subject"
+      title: "Header cell label for the subject column of the approval requests list table"
+      screenshot: "https://drive.google.com/file/d/1AfMOHvrRQoTODXWor5gtn7wn8AFI_5n-/view?usp=drive_link"
+      value: "Subject"
+  - translation:
+      key: "approval-requests.list.table.requester"
+      title: "Header cell label for the requester column of the approval requests list table"
+      screenshot: "https://drive.google.com/file/d/1tUTbmtSZCYxxDVbpQtZ6C50QDYlJU88I/view?usp=drive_link"
+      value: "Requester"
+  - translation:
+      key: "approval-requests.list.table.sent-by"
+      title: "Header cell label for the sent by column of the approval requests list table - Subject: 'approval request'"
+      screenshot: "https://drive.google.com/file/d/1k49KpSKk1OT4NYfeZqdb7WZLEwJZndpq/view?usp=drive_link"
+      value: "Sent by"
+  - translation:
+      key: "approval-requests.list.table.sent-on"
+      title: "Header cell label for the sent on column of the approval requests list table - Subject: 'approval request'"
+      screenshot: "https://drive.google.com/file/d/1i2fKqUDlWbNnYRZdxp041dAPhMsFznXO/view?usp=drive_link"
+      value: "Sent on"
+  - translation:
+      key: "approval-requests.list.table.approval-status"
+      title: "Header cell label for the approval status column of the approval requests list table"
+      screenshot: "https://drive.google.com/file/d/1ltG2DXbLbR1-6CaK_su1pbKQeN7kVMMV/view?usp=drive_link"
+      value: "Approval status"
+  - translation:
+      key: "approval-requests.status.decision-pending"
+      title: "Status label for the decision pending status of an approval request - Subject: 'status'"
+      screenshot: "https://drive.google.com/file/d/1wMA0ZAm8f_Mw0wgj7UKl7wkBU8XGH_ox/view?usp=drive_link"
+      value: "Decision pending"
+  - translation:
+      key: "approval-requests.status.info-needed"
+      title: "Status label for the info needed status of an approval request - Subject: 'status'"
+      screenshot: "https://drive.google.com/file/d/11Isf_F0qGOFh6Dv5RnR44ta5yJxX9n_4/view?usp=drive_link"
+      value: "Info needed"
+  - translation:
+      key: "approval-requests.status.approved"
+      title: "Status label for the approved status of an approval request - Subject: 'status'"
+      screenshot: "https://drive.google.com/file/d/1Xc8uehxpLHQR2Pjxfyo-wbvooPwe8-WX/view?usp=drive_link"
+      value: "Approved"
+  - translation:
+      key: "approval-requests.status.denied"
+      title: "Status label for the denied status of an approval request - Subject: 'status'"
+      screenshot: "https://drive.google.com/file/d/13qjrnfFVk61r5QMxd4CL_B8RY4cYzO1r/view?usp=drive_link"
+      value: "Denied"
+  - translation:
+      key: "approval-requests.status.withdrawn"
+      title: "Status label for the withdrawn status of an approval request - Subject: 'status'"
+      screenshot: "https://drive.google.com/file/d/1iOTsHEB5xae4LGZbjr4ibtdSDf0h9BOE/view?usp=drive_link"
+      value: "Withdrawn"
+  - translation:
+      key: "txt.approval_requests.clarification.title"
+      title: "Title of the comments section"
+      value: "Comments"
+      screenshot: "https://drive.google.com/file/d/1_71h6mJIjYHEDXPYLZ6vjZt_y3Nx9ZDD/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.description"
+      title: "Description of the comments section"
+      value: "Add notes or ask for additional information about this request"
+      screenshot: "https://drive.google.com/file/d/1_71h6mJIjYHEDXPYLZ6vjZt_y3Nx9ZDD/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.comment_form_aria_label"
+      title: "[A11Y] Hidden accessibility label for the comment form in the single approval request sidebar panel"
+      value: "Enter a comment to ask for additional information about this approval request"
+      screenshot: "https://drive.google.com/file/d/194B7-DmEvZJOB5X6QyNXNKGEyLsbjOdw/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.submit_button"
+      title: "Submit comment button label"
+      value: "Send"
+      screenshot: "https://drive.google.com/file/d/1_71h6mJIjYHEDXPYLZ6vjZt_y3Nx9ZDD/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.cancel_button"
+      title: "Cancel comment button label"
+      value: "Cancel"
+      screenshot: "https://drive.google.com/file/d/1_71h6mJIjYHEDXPYLZ6vjZt_y3Nx9ZDD/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.validation.characters_remaining.zero"
+      title: "Warning validation message informing the user that there are zero remaining characters before they reach the limit."
+      value: "{{numCharacters}} characters remaining"
+      screenshot: "https://drive.google.com/file/d/1MSVyUqRUqCu9vAYfRzaHgZw82vvF6qNv/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.validation.characters_remaining.one"
+      title: "Warning validation message informing the user that there is one remaining character before they reach the limit."
+      value: "{{numCharacters}} character remaining"
+      screenshot: "https://drive.google.com/file/d/17nQCx_XH2IMJtXVomjPYTLRI1i-WYI1W/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.validation.characters_remaining.two"
+      title: "Warning validation message informing the user that there are two remaining characters before they reach the limit."
+      value: "{{numCharacters}} characters remaining"
+      screenshot: "https://drive.google.com/file/d/1atQ7bIrRvXXUg8Wl3il26l1UC0CiDA6u/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.validation.characters_remaining.few"
+      title: "Warning validation message informing the user of the number of characters left before the limit, when the few plural form applies"
+      value: "{{numCharacters}} characters remaining"
+      screenshot: "https://drive.google.com/file/d/1atQ7bIrRvXXUg8Wl3il26l1UC0CiDA6u/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.validation.characters_remaining.many"
+      title: "Warning validation message informing the user of the number of characters left before the limit, when the many plural form applies"
+      value: "{{numCharacters}} characters remaining"
+      screenshot: "https://drive.google.com/file/d/1atQ7bIrRvXXUg8Wl3il26l1UC0CiDA6u/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.validation.characters_remaining.other"
+      title: "Warning validation message informing the user of the number of characters left before the limit, when the default plural form applies"
+      value: "{{numCharacters}} characters remaining"
+      screenshot: "https://drive.google.com/file/d/1atQ7bIrRvXXUg8Wl3il26l1UC0CiDA6u/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.validation.empty_comment_error"
+      title: "Error validation message informing the user that the comment field is empty"
+      value: "Enter a comment"
+      screenshot: "https://drive.google.com/file/d/1EjO40n6Vg3H5gUpNqp3TKUXSdQ0Hyg6S/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.new_comment_indicator"
+      title: "This is the text that appears when a new comment is added to the approval request clarification section"
+      value: "New comment"
+      screenshot: "https://drive.google.com/file/d/1HngajEqfo_Y6Q5dU8CzCSfgmS1nLGeEQ/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.new_comments_indicator"
+      title: "This is the text that appears when multiple new comments are added to the approval request clarification section"
+      value: "New comments"
+      screenshot: "https://drive.google.com/file/d/1HusOTEN6w5Pc820fsdGhKtov0YGA-OZ9/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.max_comment_alert_title"
+      title: "This is the title for an alert notification that is shown when 40 comments has been added to the approval request clarification section"
+      value: "Comment limit reached"
+      screenshot: "https://drive.google.com/file/d/1zJ4YRvuaKSbgUhvXW7urZUmVYo-x0f4M/view?usp=sharing"
+  - translation:
+      key: "txt.approval_requests.clarification.max_comment_alert_message"
+      title: "This is the message for an alert notification that is shown when 40 comments has been added to the approval request clarification section"
+      value: "You can't add more comments, approvers can still approve or deny."
+      screenshot: "https://drive.google.com/file/d/1zJ4YRvuaKSbgUhvXW7urZUmVYo-x0f4M/view?usp=sharing"
