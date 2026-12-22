@@ -1,7 +1,21 @@
 .sass-cache/
 style.css.map
 node_modules/
+.a11yrc.json
+*.DS_Store
+coverage/
+.idea/
+
+# yarn
+.yarn/*
+!.yarn/cache
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Postman local files (never commit)
 .zat
-.DS_Store
+.env
 CLAUDE.local.md
-.nvmrc

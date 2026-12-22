@@ -1,72 +1,121 @@
-<meta charset="utf-8">
-<meta http-equiv="x-ua-compatible" content="ie=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="theme-color" content="#FF6C37">
-<title>Postman Support Center | Postman</title>
-<meta property="article:publisher" content="https://www.facebook.com/getpostman/">
-<meta property="og:site_name" content="Postman Support Center">
-<meta property="og:title" content="Postman Support Center | Postman Support Center">
-<meta property="og:image" content="https://voyager.postman.com/social-preview/postman-api-platform-social-preview-2.jpeg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property='og:image:width' content='1200' />
-<meta property='og:image:height' content='630' />
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://support.postman.com/hc/en-us">
-<meta property="og:description"
-    content="Support Center: Need help? Check out our FAQ, documentation or submit a request.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="Postman">
-<meta property="twitter:image" content="https://voyager.postman.com/social-preview/postman-api-platform-social-preview-2.jpeg">
-<meta property="twitter:description"
-    content="Support Center: Need help? Check out our FAQ, documentation or submit a request.">
-<meta property="twitter:domain" content="https://support.postman.com/hc/en-us">
-<meta property="twitter:site" content="@getpostman">
-<meta name="twitter:title" content="Postman Support Center | Postman Support Center">
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta name="theme-color" content="#FF6C37" />
 
-<!-- Voyager -->
-<link rel="preconnect" href="https://voyager.postman.com" crossorigin="anonymous" />
-<link href="https://voyager.postman.com/font/fonts.css" rel="stylesheet" />
-<!-- Bootstrap v5 -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 {{!--
-  Shared global navbar/footer bundle. ONE script registers both elements.
+  Social previews. Zendesk emits the page <title>, so no fixed <title> here
+  (a second one was ignored anyway). No og:url: a fixed home-page URL made
+  every shared article unfurl as the home page.
+--}}
+<meta property="article:publisher" content="https://www.facebook.com/getpostman/" />
+<meta property="og:site_name" content="Postman Support Center" />
+<meta property="og:title" content="Postman Support Center | Postman Support Center" />
+<meta property="og:image" content="https://voyager.postman.com/social-preview/postman-api-platform-social-preview-2.jpeg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:type" content="website" />
+<meta property="og:description" content="Support Center: Need help? Check out our FAQ, documentation or submit a request." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content="Postman" />
+<meta name="twitter:site" content="@getpostman" />
+<meta name="twitter:title" content="Postman Support Center | Postman Support Center" />
+<meta name="twitter:description" content="Support Center: Need help? Check out our FAQ, documentation or submit a request." />
+<meta name="twitter:image" content="https://voyager.postman.com/social-preview/postman-api-platform-social-preview-2.jpeg" />
 
-  This is the HYDRATE build, not the plain client build: the navbar in
-  header.hbs is prerendered Declarative Shadow DOM, and this bundle adopts that
-  existing markup in place instead of throwing it away and re-rendering (which
-  would flash and shift). It also registers <postman-footer>, which
-  client-mounts.
-
-  A module script defers, so it never blocks the parser. crossorigin is
-  required rather than decorative: module scripts are always CORS-fetched, and
-  SRI needs it too.
-
-  VERSION AND INTEGRITY MUST CHANGE TOGETHER, and must match the version of the
-  navbar fragment inlined in header.hbs. A stale hash makes the browser refuse
-  the script, leaving the navbar rendered but inert.
+<link rel="preconnect" href="https://voyager.postman.com" crossorigin />
+<!-- Postman fonts: Inter, Degular Display, IBM Plex Mono (not redistributed in this repo) -->
+<link rel="stylesheet" href="https://voyager.postman.com/font/fonts.css" />
+<!-- Make the translated search clear button label available for use in JS -->
+<!-- See buildClearSearchButton() in script.js -->
+<script type="text/javascript">window.searchClearButtonLabelLocalized = "{{t 'search_clear'}}";</script>
+<script type="text/javascript">
+  // Load ES module polyfill only for browsers that don't support ES modules
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+    document.write('<script async src="{{asset 'es-module-shims.js'}}"><\/script>');
+  }
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "new-request-form": "{{asset 'new-request-form-bundle.js'}}",
+    "request-list": "{{asset 'request-list-bundle.js'}}",
+    "flash-notifications": "{{asset 'flash-notifications-bundle.js'}}",
+    "service-catalog": "{{asset 'service-catalog-bundle.js'}}",
+    "approval-requests": "{{asset 'approval-requests-bundle.js'}}",
+    "approval-requests-translations": "{{asset 'approval-requests-translations-bundle.js'}}",
+    "new-request-form-translations": "{{asset 'new-request-form-translations-bundle.js'}}",
+    "request-list-translations": "{{asset 'request-list-translations-bundle.js'}}",
+    "service-catalog-translations": "{{asset 'service-catalog-translations-bundle.js'}}",
+    "shared": "{{asset 'shared-bundle.js'}}",
+    "ticket-fields": "{{asset 'ticket-fields-bundle.js'}}",
+    "wysiwyg": "{{asset 'wysiwyg-bundle.js'}}"
+  }
+}
+</script>
+{{!--
+  Registers and hydrates <postman-navbar> and <postman-footer>. Version and
+  integrity hash must match the prerendered navbar in header.hbs. Placed before
+  the Copenhagen modules: module scripts run in document order, so the navbar
+  hydrates before the larger React bundles load.
 --}}
 <script
   type="module"
   src="https://global-navbar-footer.postman-account2009.workers.dev/3.1.1/global-navbar-footer.hydrate.js"
   integrity="sha384-SnMyTBqWOjUT5I2ix9KCBpii76H1i3NK301lQUpji0rSRTCV9ZfkeoCoTqYlD566"
   crossorigin="anonymous"></script>
+{{!--
+  Copenhagen flash notifications ("request submitted" after a redirect, and
+  in-page toasts from the React modules).
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2"
-    crossorigin="anonymous"></script>
-<script
-  src="https://code.jquery.com/jquery-3.6.1.min.js"
-  integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ="
-  crossorigin="anonymous"></script>
-<!-- See buildClearSearchButton() in script.js -->
-<script type="text/javascript">window.searchClearButtonLabelLocalized = "{{t 'search_clear'}}";</script>
-<!-- Postman Status API -->
-<script type="text/javascript" src="https://cdn.statuspage.io/se-v2.js"></script>
-<!-- Font Awesome icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  DIVERGES FROM UPSTREAM: Copenhagen imports this on every page, which pulls
+  the shared bundle (~220KB gzipped: React + Garden) into every page view.
+  Here it loads only when:
+    1. a notification is pending in sessionStorage["HC_FLASH_NOTIFICATIONS"]
+       (addFlashNotification writes it just before a redirect), or
+    2. the page mounts a Copenhagen React module. renderFlashNotifications
+       also mounts the only listener for their in-page notify() toasts.
+  Case 2 is detected from the page's inline module imports, so new Copenhagen
+  pages are covered without template changes. On a Copenhagen update,
+  re-check the storage key in src/modules/shared and the module list below.
+--}}
+<script type="module" data-flash-gate>
+  const MODULES = /from\s+["'](new-request-form|request-list|service-catalog|approval-requests)["']/;
 
-<!-- Facebook Pixel Code -->
-<script text="text/javascript">
+  let pending = false;
+  try {
+    pending = !!sessionStorage.getItem("HC_FLASH_NOTIFICATIONS");
+  } catch (e) {
+    // Storage blocked: addFlashNotification can't write either.
+  }
+
+  const mountsModule = [...document.querySelectorAll('script[type="module"]:not([src]):not([data-flash-gate])')]
+    .some((script) => MODULES.test(script.textContent));
+
+  if (pending || mountsModule) {
+    import("flash-notifications").then(({ renderFlashNotifications }) => {
+      const settings = {{json settings}};
+      const baseLocale = {{json help_center.base_locale}};
+      const locale = {{json help_center.locale}};
+
+      renderFlashNotifications(settings, baseLocale, locale);
+    });
+  }
+</script>
+
+{{!--
+  Third-party integrations, carried over from the pre-Copenhagen theme.
+  Bootstrap, jQuery and Font Awesome are gone; nothing here depends on them.
+  Transcend (consent) loads from assets/postman-vendor.js and gates the
+  pixels that file loads. Facebook, LinkedIn and Google Ads load here
+  before it, as they did before; moving them behind Transcend is a privacy
+  team decision.
+--}}
+
+<!-- Postman status (src/postman/status.js) -->
+<script src="https://cdn.statuspage.io/se-v2.js" defer></script>
+
+<!-- Facebook Pixel -->
+<script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -78,16 +127,17 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '402119569597383');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
+<noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=402119569597383&ev=PageView&noscript=1"
 /></noscript>
 
-<!-- LinkedIn Pixel Code -->
-<script type="text/javascript">
+<!-- LinkedIn Insight Tag -->
+<script>
 _linkedin_partner_id = "4496132";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
 window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-</script><script type="text/javascript">
+</script>
+<script>
 (function(l) {
 if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
 window.lintrk.q=[]}
@@ -101,19 +151,17 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=4496132&fmt=gif" />
 </noscript>
 
-<!-- Google Tag Manager -->
+<!-- Google Ads (gtag) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-821881030"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'AW-821881030');
 </script>
 
-<!-- GigaML Chat Widget -->
+<!-- GigaML chat widget -->
 <script>
-  // Configure your chat widget
   window.CHAT_WIDGET_CONFIG = {
     agent_template_id: "agent_template_31b1be89-1135-4dbb-ba80-45367eee74e5",
     company_name: "Postman",
@@ -124,9 +172,10 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     secondary_text_color: "#000000",
     position: "bottom-right",
     icon_url: "https://voyager.postman.com/logo/postman-logo-icon-orange.svg",
-    secondary_color: "rgb(245 245 245)",
-    org_id: "YOUR_ORG_ID" // Optional
+    org_id: "YOUR_ORG_ID" // Optional (kept as-is from the previous theme)
   };
 </script>
-
 <script src="https://widget.gigaml.com/inject-gigaml.js" defer></script>
+
+<!-- Postman analytics: PMT, Transcend, Segment, pixels -->
+<script src="{{asset 'postman-vendor.js'}}" defer></script>

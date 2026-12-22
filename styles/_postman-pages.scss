@@ -1,0 +1,174 @@
+/***** Postman buttons and smaller pages *****/
+
+// Buttons used on Postman-authored markup. Copenhagen's .button stays as-is
+// for Zendesk-rendered controls.
+.pm-button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: $pm-radius;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  justify-content: center;
+  line-height: 1.5;
+  padding: 6px 16px;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus,
+  &:active {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &--primary {
+    &,
+    &:visited {
+      background: $pm-orange;
+      color: #fff;
+    }
+
+    &:hover,
+    &:focus {
+      background: $pm-orange-hover;
+      color: #fff;
+    }
+  }
+
+  &--secondary {
+    &,
+    &:visited {
+      background: $pm-bg-hover;
+      border-color: $pm-border-strong;
+      color: $pm-text;
+    }
+
+    &:hover,
+    &:focus {
+      background: $pm-border;
+      color: $pm-text;
+    }
+  }
+}
+
+// Error page (401 / 403 / 404)
+.pm-error {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 80px;
+  padding-top: 80px;
+
+  @include desktop {
+    flex-direction: row;
+    gap: 64px;
+  }
+
+  &__text {
+    flex: 1 1 45%;
+
+    h1 {
+      font-size: 36px;
+      font-weight: $font-weight-semibold;
+      line-height: 1.16667;
+      margin-bottom: 24px;
+
+      @include tablet {
+        font-size: 48px;
+      }
+    }
+  }
+
+  &__subtitle {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  &__art {
+    flex: 1 1 55%;
+    height: auto;
+    max-width: 100%;
+  }
+}
+
+// Search results: Postman type scale for the count heading and result titles
+.search-results-subheading {
+  font-size: 28px;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.48px;
+}
+
+.search-result-title {
+  font-family: $pm-font-text;
+  font-size: 18px;
+  font-weight: normal;
+
+  a,
+  a:visited {
+    color: $pm-link;
+  }
+}
+
+// Category and section pages
+.page-header h1 {
+  font-size: 36px;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.48px;
+}
+
+.section-tree-title {
+  font-family: $pm-font-text;
+  font-size: 20px;
+  font-weight: $font-weight-semibold;
+
+  a,
+  a:visited {
+    color: $pm-text;
+  }
+}
+
+// Garden React modules (request form, request list, service catalog,
+// approvals). Garden's theme maps color settings but sets its own system font
+// stack per component; inherit the theme's text font (Inter) instead. Code
+// components keep Garden's monospace stack.
+[data-garden-id]:not([data-garden-id*="code"]) {
+  font-family: inherit;
+}
+
+// Sub-nav search (search results, requests, community): Postman input shape
+// in place of Copenhagen's rounded pill.
+.sub-nav .search-container {
+  .search {
+    border-color: $pm-border-strong;
+    border-radius: $pm-radius;
+  }
+
+  .search input[type="search"],
+  .search .clear-button {
+    border-radius: $pm-radius;
+    font-size: 14px;
+    height: 36px;
+  }
+
+  .search input[type="search"] {
+    color: $pm-text;
+  }
+}
+
+// Requests page: room between the sticky Support Center bar and the heading
+.my-activities-header {
+  padding-top: 32px;
+}

@@ -1,44 +1,47 @@
+<a class="skip-navigation" tabindex="1" href="#main-content">{{t 'skip_navigation' }}</a>
+
 <div class="alertbox"></div>
 
 {{!--
-  GLOBAL NAVBAR — GENERATED, do not hand-edit.
+  GLOBAL NAVBAR: GENERATED, do not hand-edit.
 
   Prerendered <postman-navbar> from postman-eng/marketing-global-navbar-footer
   v3.1.1, inlined verbatim. Refresh on a version bump with:
 
     curl -fsS https://global-navbar-footer.postman-account2009.workers.dev/3.1.1/navbar.foreign.en.html
 
-  Pin the exact version, not the `v3` alias: that alias moves with every 3.x
-  release, so a copy taken from it cannot be re-derived later, and the integrity
-  hash in document_head.hbs pins one exact bundle anyway.
+  Pin the exact version, not the `v3` alias. The integrity hash in
+  document_head.hbs pins one exact hydrate bundle, so both must match.
 
-  Exactly two local edits are made to the artifact, and they are the only reason
-  this file is not a byte-for-byte copy:
+  Exactly two local edits are made to the artifact:
 
     1. `{{#if signed_in}}signed-in {{/if}}` on the <postman-navbar> opening tag,
        so Zendesk's server-side flag drives the component's signed-in state.
-    2. The two slot blocks re-inserted between </template> and
-       </postman-navbar> below.
+    2. In both account fallbacks (`account-mobile` and `account`), the
+       Sign In + Sign Up iterable is wrapped in `{{#if signed_in}}…{{else}}…{{/if}}`
+       with a hand-built Launch Postman branch. The artifact is prerendered
+       signed-out only, and Lit hydration keeps server DOM whose template digest
+       matches, so without this a signed-in visitor keeps seeing Sign In. The
+       Launch Postman markup mirrors the bundle's `_account()` signed-in branch;
+       re-check it on a version bump.
 
-  Then update the version and integrity hash in templates/document_head.hbs —
-  they must match this artifact's version. No build step, no npm, no Node; the
-  artifact is static HTML.
+  No account slots are passed in, so the component renders its own account
+  fallback (Contact Sales + Sign In + Sign Up when signed out, Contact Sales +
+  Launch Postman when signed in). Support Center account links live only in
+  the Support Center bar below; slotting them here too duplicates them.
 
-  It is inlined rather than client-mounted so the navbar is SERVER-RENDERED:
-  Zendesk emits this template, so the browser's parser sees the
-  <template shadowrootmode> and attaches the shadow root. That keeps the markup
-  and its links in the initial HTML. (Assigning it with innerHTML on the client
-  would attach no shadow root at all.)
+  Inlined rather than client-mounted so the navbar is server-rendered: the
+  browser's parser attaches the <template shadowrootmode> shadow root, keeping
+  the markup and links in the initial HTML.
 
-  `foreign` variant: support.postman.com is not www-family, so internal links
-  resolve to absolute https://www.postman.com/... URLs, matching what the
-  hand-written nav did.
+  `foreign` variant: support.postman.com isn't www-family, so internal links
+  resolve to absolute https://www.postman.com/... URLs.
 
-  Verified safe for Handlebars: the fragment contains zero {{ or }} sequences,
-  so nothing in it is parsed as a Handlebars expression.
+  Verified safe for Curlybars: the upstream fragment contains zero {{ or }}
+  sequences, so nothing in it is parsed as an expression.
 
-  The support-specific secondary nav below — Sign in / My requests / Discord and
-  the {{search}} helper — is unchanged and stays a sibling.
+  Stacking: `postman-navbar` sits above the sticky Support Center bar
+  (styles/_postman-header.scss) so its mega-menus open over it.
 --}}
 <!--lit-part PeqK7haq2xw=--><!--lit-node 0--><postman-navbar {{#if signed_in}}signed-in {{/if}}locale="en"><template shadowroot="open" shadowrootmode="open"><style>
     /* Design tokens match www.postman.com's GlobalNavbar (Inter, white bar,
@@ -2345,7 +2348,14 @@
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://www.postman.com/company/contact-sales/&quot;}"
         ><!--lit-part-->Contact Sales<!--/lit-part--></a
       ><!--/lit-part-->
-      <!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+      {{#if signed_in}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+        class="acct acct-primary"
+        part="account-link"
+        href="https://go.postman.co/home"
+        data-track-entity="navigation.header.launch_postman.click"
+        
+        ><!--lit-part-->Launch Postman<!--/lit-part--></a
+      ><!--/lit-part--><!--/lit-part-->{{else}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
         class="acct acct-secondary"
         part="account-link"
         href="https://identity.getpostman.com/login"
@@ -2359,7 +2369,7 @@
         data-track-entity="navigation.header.sign_up_for_free.click"
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://identity.getpostman.com/signup&quot;}"
         ><!--lit-part-->Sign Up for Free<!--/lit-part--></a
-      ><!--/lit-part--><!--/lit-part-->
+      ><!--/lit-part--><!--/lit-part-->{{/if}}
     </div><!--/lit-part--></slot>
                 </div>
                 <div class="drawer-local">
@@ -2381,7 +2391,14 @@
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://www.postman.com/company/contact-sales/&quot;}"
         ><!--lit-part-->Contact Sales<!--/lit-part--></a
       ><!--/lit-part-->
-      <!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+      {{#if signed_in}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+        class="acct acct-primary"
+        part="account-link"
+        href="https://go.postman.co/home"
+        data-track-entity="navigation.header.launch_postman.click"
+        
+        ><!--lit-part-->Launch Postman<!--/lit-part--></a
+      ><!--/lit-part--><!--/lit-part-->{{else}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
         class="acct acct-secondary"
         part="account-link"
         href="https://identity.getpostman.com/login"
@@ -2395,7 +2412,7 @@
         data-track-entity="navigation.header.sign_up_for_free.click"
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://identity.getpostman.com/signup&quot;}"
         ><!--lit-part-->Sign Up for Free<!--/lit-part--></a
-      ><!--/lit-part--><!--/lit-part-->
+      ><!--/lit-part--><!--/lit-part-->{{/if}}
     </div><!--/lit-part--></slot>
             </div>
             <!--lit-node 21--><button
@@ -2420,142 +2437,162 @@
         </div>
       </nav>
     <!--/lit-part--></template>
-  <div slot="account" class="pm-support-account">
-    {{#if signed_in}}
-      <a class="nav-link uber-nav" href="https://support.postman.com/hc/en-us/requests"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'my-requests');">My requests</a>
-      <a class="nav-link uber-nav" href="https://support.postman.com/access/logout?return_to=https%3A%2F%2Fsupport.postman.com%2Fhc%2Fen-us"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-out');">Sign out</a>
-    {{else}}
-      <a class="nav-link uber-nav" href="/hc/en-us/signin"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-in');">Sign in</a>
-    {{/if}}
-  </div>
-  <div slot="account-mobile" class="pm-support-account">
-    {{#if signed_in}}
-      <a class="nav-link uber-nav" href="https://support.postman.com/hc/en-us/requests"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'my-requests');">My requests</a>
-      <a class="nav-link uber-nav" href="https://support.postman.com/access/logout?return_to=https%3A%2F%2Fsupport.postman.com%2Fhc%2Fen-us"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-out');">Sign out</a>
-    {{else}}
-      <a class="nav-link uber-nav" href="/hc/en-us/signin"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-in');">Sign in</a>
-    {{/if}}
-  </div>
 </postman-navbar><!--/lit-part-->
 
 
-<!-- Support Center Secondary Navbar -->
-<nav class="navbar-v6 navbar sticky-top navbar-expand-xl navbar-light nav-secondary">
-  <div class="dropdown position-static">
-    <a
-      class="nav-link navbar-brand secondary-nav-header ps-0"
-      href="/"
-      id="secondary-nav-header"
-      data-bs-toggle="dropdown"
-      data-bs-display="static"
-      aria-expanded="false">
+{{!--
+  SUPPORT CENTER BAR: Copenhagen's header markup, so src/dropdowns.js drives the
+  "Support Center" menu and the user menu, and src/navigation.js drives the
+  mobile menu (it requires `.header .menu-button-mobile` and #user-nav-mobile).
+  Link helpers ({{link 'community'}}, 'applications', 'service_catalog',
+  'chat') render nothing when that Zendesk feature is off.
+--}}
+<div class="pm-support-bar-wrap">
+<header class="header pm-support-bar">
+  <div class="pm-support-bar__menu dropdown">
+    <button class="dropdown-toggle pm-support-bar__title" type="button" aria-haspopup="true" aria-expanded="false">
       Support Center
-      <svg class="arrow-icon topic-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="#212121">
-        <g><path d="M10.375,3.219,6,6.719l-4.375-3.5A1,1,0,1,0,.375,4.781l5,4a1,1,0,0,0,1.25,0l5-4a1,1,0,0,0-1.25-1.562Z" /></g>
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
       </svg>
-    </a>
-    <div class="dropdown-menu lc-iconic">
-      <a href="https://learning.postman.com/" class="dropdown-item topic-item mb-3">
-        <div class="row p-2">
-          <div class="col-1 mx-auto mt-2 pe-0 ps-0">
-            <img class="img-fluid" src='https://voyager.postman.com/icon/learning-documentation-icon-postman.svg' loading='lazy' style='color: transparent; width: 100%; height: 25px;' />
-          </div>
-          <div class="col-11">
-            <p class="dropdown-item-link strong mb-0">Learning Center<svg class="arrow-icon arrow-topic-icon " xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="#212121">
-                <g><path d="M10.375,3.219,6,6.719l-4.375-3.5A1,1,0,1,0,.375,4.781l5,4a1,1,0,0,0,1.25,0l5-4a1,1,0,0,0-1.25-1.562Z"></path></g>
-              </svg></p>
-            <p class="dropdown-item-text-wrap dropdown-item-text-wrap small">Learn about how to get started using Postman, and read more in the product docs.</p>
-          </div>
-        </div>
+    </button>
+    <div class="dropdown-menu pm-topics" role="menu">
+      <a class="pm-topic" role="menuitem" href="https://learning.postman.com/">
+        <img class="pm-topic__icon" src="https://voyager.postman.com/icon/learning-documentation-icon-postman.svg" alt="" width="25" height="25" loading="lazy" />
+        <span class="pm-topic__body">
+          <span class="pm-topic__title">Learning Center</span>
+          <span class="pm-topic__text">Learn about how to get started using Postman, and read more in the product docs.</span>
+        </span>
       </a>
-      <a href="/" class="dropdown-item topic-item mb-3">
-        <div class="row p-2">
-          <div class="col-1 mx-auto mt-2 pe-0 ps-0">
-            <img class="img-fluid" src="https://voyager.postman.com/icon/support-life-ring-icon-postman.svg" loading='lazy' style="color: transparent; width: 100%; height: 25px;" />
-          </div>
-          <div class="col-11">
-            <p class="dropdown-item-link strong mb-0">Support Center<svg class="arrow-icon arrow-topic-icon " xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="#212121">
-                <g><path d="M10.375,3.219,6,6.719l-4.375-3.5A1,1,0,1,0,.375,4.781l5,4a1,1,0,0,0,1.25,0l5-4a1,1,0,0,0-1.25-1.562Z"></path></g>
-              </svg></p>
-            <p class="dropdown-item-text-wrap dropdown-item-text-wrap small">Need help? Check out our FAQ, documentation or submit a request.</p>
-          </div>
-        </div>
+      <a class="pm-topic" role="menuitem" href="{{page_path 'help_center'}}">
+        <img class="pm-topic__icon" src="https://voyager.postman.com/icon/support-life-ring-icon-postman.svg" alt="" width="25" height="25" loading="lazy" />
+        <span class="pm-topic__body">
+          <span class="pm-topic__title">Support Center</span>
+          <span class="pm-topic__text">Need help? Check out our FAQ, documentation or submit a request.</span>
+        </span>
       </a>
-      <a href="https://blog.postman.com/" class="dropdown-item topic-item mb-3">
-        <div class="row p-2">
-          <div class="col-1 mx-auto mt-2 pe-0 ps-0 p">
-            <img class="img-fluid" src="https://voyager.postman.com/icon/api-data-contract-icon-postman.svg" loading='lazy' style='color: transparent; width: 100%; height: 25px;' />
-          </div>
-          <div class="col-11">
-            <p class="dropdown-item-link strong mb-0">Blog<svg class="arrow-icon arrow-topic-icon " xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="#212121">
-                <g><path d="M10.375,3.219,6,6.719l-4.375-3.5A1,1,0,1,0,.375,4.781l5,4a1,1,0,0,0,1.25,0l5-4a1,1,0,0,0-1.25-1.562Z"></path></g>
-              </svg></p>
-            <p class="dropdown-item-text-wrap dropdown-item-text-wrap small">The Postman blog is your hub for API resources, news, and community. Learn about the Postman API Platform and much more.</p>
-          </div>
-        </div>
+      <a class="pm-topic" role="menuitem" href="https://blog.postman.com/">
+        <img class="pm-topic__icon" src="https://voyager.postman.com/icon/api-data-contract-icon-postman.svg" alt="" width="25" height="25" loading="lazy" />
+        <span class="pm-topic__body">
+          <span class="pm-topic__title">Blog</span>
+          <span class="pm-topic__text">The Postman blog is your hub for API resources, news, and community. Learn about the Postman API Platform and much more.</span>
+        </span>
       </a>
     </div>
   </div>
-  <!-- nav button local navbar start -->
-  <button
-    id="secondaryNav"
-    class="mobile-icon-button_caret mobile-icon-button navbar-toggler"
-    type="button"
-    data-test="mobileNavTogglerBottom"
-    data-bs-toggle="collapse"
-    data-bs-target="#navbarSupportedContentBottom"
-    aria-controls="navbarSupportedContentBottom"
-    aria-expanded="false"
-    aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon">
-      <div id="icon-wrap-two" aria-expanded="false">
-        <svg id="navbar-chevron-icons" width="20" height="11" viewBox="0 0 20 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M1 1L10 10L19 1" stroke="#6B6B6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+
+  <div class="nav-wrapper-desktop">
+    <nav class="user-nav" id="user-nav" aria-label="{{t 'user_navigation'}}">
+      <ul class="user-nav-list">
+        <li>{{link 'community'}}</li>
+        <li>{{link 'applications'}}</li>
+        <li>{{link 'service_catalog'}}</li>
+        <li>{{link 'new_request' class='submit-a-request'}}</li>
+        <li><a href="https://discord.gg/58aNNsRBGR" target="_blank" rel="noopener noreferrer">Discord</a></li>
+        {{#unless signed_in}}
+          <li>
+            {{#link "sign_in" class="sign-in" role="link"}}
+              Sign in to Support Center
+            {{/link}}
+          </li>
+        {{/unless}}
+      </ul>
+    </nav>
+    <div class="search-container pm-support-bar__search">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
+        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
+        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
+      </svg>
+      {{search submit=false instant=settings.instant_search placeholder='Search Postman support center' class='search'}}
+    </div>
+    {{#link 'chat' class='ask-ai'}}
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" aria-hidden="true" class="ask-ai-icon">
+        <path fill="currentColor" d="M2.499 11a.5.5 0 0 1 .477.348l.256.797a1.01 1.01 0 0 0 .63.633l.789.248a.5.5 0 0 1 .001.954l-.79.252a1.007 1.007 0 0 0-.63.633l-.252.787a.5.5 0 0 1-.95.008l-.266-.79a1.034 1.034 0 0 0-.636-.639l-.781-.252a.5.5 0 0 1-.002-.95l.794-.26a1.023 1.023 0 0 0 .636-.634l.248-.786A.5.5 0 0 1 2.5 11ZM1 7.513a1 1 0 0 1 .69-.953l2.583-.844a3.95 3.95 0 0 0 2.465-2.457l.808-2.56A1 1 0 0 1 9.452.695l.832 2.598a3.906 3.906 0 0 0 2.448 2.453l2.569.811a1 1 0 0 1 .004 1.906l-2.572.823a3.896 3.896 0 0 0-2.449 2.454l-.82 2.565a1 1 0 0 1-1.9.014l-.866-2.567v-.002A3.971 3.971 0 0 0 4.24 9.284l-2.547-.821A1 1 0 0 1 1 7.513Z"/>
+      </svg>
+      <span>{{t 'ask_ai'}}</span>
+    {{/link}}
+    {{#if signed_in}}
+      <div class="user-info dropdown">
+        <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+          {{user_avatar class="user-avatar" data-test-id="user-avatar"}}
+          <span>
+            {{user_name}}
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+            </svg>
+          </span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end" role="menu">
+          {{#my_profile role="menuitem"}}{{t 'profile'}}{{/my_profile}}
+          {{link "requests" role="menuitem"}}
+          {{#link "contributions" role="menuitem"}}{{t "activities"}}{{/link}}
+          {{link "approval_requests" role="menuitem"}}
+          {{contact_details role="menuitem"}}
+          {{change_password role="menuitem"}}
+          <div class="separator" role="separator"></div>
+          {{!-- Explicit URL: the {{link "sign_out"}} helper renders nothing for this account (SSO), so the menu had no Sign out. Same URL as the pre-Copenhagen theme. --}}
+          <a role="menuitem" href="https://support.postman.com/access/logout?return_to=https%3A%2F%2Fsupport.postman.com%2Fhc%2Fen-us">Sign out</a>
+        </div>
       </div>
-    </span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarSupportedContentBottom">
-    <ul class="navbar-nav ms-auto mt-2 mt-sm-0">
-      {{#unless signed_in}}
-        <li class="nav-item">
-          <a id="pm-signed-in" class="nav-link uber-nav"
-            href="/hc/en-us/signin"
-            onClick="ga('send', 'event', 'secondary-navbar', 'Click', 'sign-in');">
-            Sign in to Support Center
-          </a>
-        </li>
-      {{/unless}}
-      {{#if signed_in}}
-        <li class="nav-item">
-          <a id="pm-signed-in" class="nav-link uber-nav" href="https://support.postman.com/hc/en-us/requests"
-            onClick="ga('send', 'event', 'secondary-navbar', 'Click', 'my-requests');">
-            My requests
-          </a>
-        </li>
-      {{/if}}
-      <li class="nav-item">
-        <a class="nav-link uber-nav" target="_blank" rel="noreferrer" href="https://discord.gg/58aNNsRBGR"
-          onClick="ga('send', 'event', 'secondary-navbar', 'Click', 'community');">
-          Discord
-        </a>
-      </li>
-       {{#if signed_in}}
-        <li class="nav-item nav-secondary-last-item">
-          <a id="pm-signed-out" class="nav-link uber-nav" href="https://support.postman.com/access/logout?return_to=https%3A%2F%2Fsupport.postman.com%2Fhc%2Fen-us"
-            onClick="ga('send', 'event', 'secondary-navbar', 'Click', 'sign-out');">
-            Sign out
-          </a>
-        </li>
-      {{/if}}
-    </ul>
-    <svg class="nav-search__icon" width="16" height="16" viewBox="0 0 16 16" fill="#6b6b6b" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.87147 9.16437C10.5768 8.30243 11 7.20063 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11C7.20063 11 8.30243 10.5768 9.16437 9.87147L9.89648 10.6036L9.64648 10.8536L13.5758 14.7829C13.8101 15.0172 14.19 15.0172 14.4243 14.7829L14.7829 14.4243C15.0172 14.19 15.0172 13.8101 14.7829 13.5758L10.8536 9.64648L10.6036 9.89648L9.87147 9.16437ZM6 10C8.20914 10 10 8.20914 10 6C10 3.79086 8.20914 2 6 2C3.79086 2 2 3.79086 2 6C2 8.20914 3.79086 10 6 10Z"></path></svg>
-    {{search submit=false instant=settings.instant_search placeholder='Search Postman support center' class='search search-full nav-search__form ml-5 mr-4'}}
+    {{/if}}
   </div>
-</nav>
+
+  <div class="nav-wrapper-mobile">
+    <button class="menu-button-mobile" aria-controls="user-nav-mobile" aria-expanded="false" aria-label="{{t 'toggle_navigation'}}">
+      {{#if signed_in}}
+        {{user_avatar class="user-avatar"}}
+      {{/if}}
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" class="icon-menu">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" d="M1.5 3.5h13m-13 4h13m-13 4h13"/>
+      </svg>
+    </button>
+    <nav class="menu-list-mobile" id="user-nav-mobile" aria-label="{{t 'user_navigation'}}" aria-expanded="false">
+      <ul class="menu-list-mobile-items">
+        {{#if signed_in}}
+          <li class="user-avatar-item item">
+            {{#my_profile class="my-profile"}}
+              {{user_avatar class="menu-profile-avatar"}}
+              <div class="menu-profile-name">
+                <div>{{user_name}}</div>
+                <div class="my-profile-tooltip">{{t 'profile'}}</div>
+              </div>
+            {{/my_profile}}
+          </li>
+          <li class="item">{{link "requests"}}</li>
+          <li class="item">{{#link "contributions"}}{{t "activities"}}{{/link}}</li>
+          <li class="item">{{link "approval_requests"}}</li>
+          <li class="item">{{contact_details}}</li>
+          <li class="item">{{change_password class='change-password'}}</li>
+          <li class="nav-divider"></li>
+        {{else}}
+          <li class="item">
+            {{#link "sign_in" role="link"}}
+              Sign in to Support Center
+            {{/link}}
+          </li>
+          <li class="nav-divider"></li>
+        {{/if}}
+        <li class="item">{{link 'community'}}</li>
+        <li class="item">{{link 'applications'}}</li>
+        <li class="item">{{link 'new_request' class='submit-a-request'}}</li>
+        <li class="item">{{link 'service_catalog'}}</li>
+        <li class="item"><a href="https://discord.gg/58aNNsRBGR" target="_blank" rel="noopener noreferrer">Discord</a></li>
+        <li class="item"><a href="https://learning.postman.com/">Learning Center</a></li>
+        <li class="item"><a href="https://blog.postman.com/">Blog</a></li>
+        <li class="nav-divider"></li>
+        {{#if signed_in}}
+          <li class="item">
+            <a href="https://support.postman.com/access/logout?return_to=https%3A%2F%2Fsupport.postman.com%2Fhc%2Fen-us">Sign out</a>
+          </li>
+        {{/if}}
+      </ul>
+      {{#link 'chat' class='ask-ai'}}
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" aria-hidden="true" class="ask-ai-icon">
+          <path fill="currentColor" d="M2.499 11a.5.5 0 0 1 .477.348l.256.797a1.01 1.01 0 0 0 .63.633l.789.248a.5.5 0 0 1 .001.954l-.79.252a1.007 1.007 0 0 0-.63.633l-.252.787a.5.5 0 0 1-.95.008l-.266-.79a1.034 1.034 0 0 0-.636-.639l-.781-.252a.5.5 0 0 1-.002-.95l.794-.26a1.023 1.023 0 0 0 .636-.634l.248-.786A.5.5 0 0 1 2.5 11ZM1 7.513a1 1 0 0 1 .69-.953l2.583-.844a3.95 3.95 0 0 0 2.465-2.457l.808-2.56A1 1 0 0 1 9.452.695l.832 2.598a3.906 3.906 0 0 0 2.448 2.453l2.569.811a1 1 0 0 1 .004 1.906l-2.572.823a3.896 3.896 0 0 0-2.449 2.454l-.82 2.565a1 1 0 0 1-1.9.014l-.866-2.567v-.002A3.971 3.971 0 0 0 4.24 9.284l-2.547-.821A1 1 0 0 1 1 7.513Z"/>
+        </svg>
+        <span>{{t 'ask_ai'}}</span>
+      {{/link}}
+    </nav>
+  </div>
+</header>
+</div>

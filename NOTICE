@@ -1,37 +1,34 @@
-Postman Zendesk Support Center theme ("post-zen")
+Postman Support Center theme for Zendesk Guide ("post-zen")
 Copyright 2026 Postman, Inc.
 
 This product is licensed under the Apache License, Version 2.0. A copy of the
 license is provided in the LICENSE file at the root of this repository.
 
 ------------------------------------------------------------------------------
-Third-party and adapted materials
+Based on Zendesk Copenhagen
 ------------------------------------------------------------------------------
 
-This theme uses or adapts the following components. Each remains under its own
-license; the references below are provided for attribution.
+This theme is built on Copenhagen v4.60.0, the default Zendesk Guide theme.
+Copyright Zendesk, Inc. Licensed under the Apache License, Version 2.0.
+https://github.com/zendesk/copenhagen_theme
 
-- normalize.css (v8.0.1)
-  MIT License
-  https://github.com/necolas/normalize.css
-  (bundled, inlined at the top of style.css)
+Postman changes: navigation, footer, home and error page copy, styles under
+styles/_postman-*.scss, scripts under src/postman/, analytics and widget
+integrations in templates/document_head.hbs, and theme settings defaults.
 
-- Bootstrap (v5)
-  MIT License
-  https://github.com/twbs/bootstrap
-  (loaded at runtime from a CDN; not redistributed in this repository)
-
-- jQuery (v3.6.1)
-  MIT License
-  https://github.com/jquery/jquery
-  (loaded at runtime from a CDN; not redistributed in this repository)
+The first Postman port of Copenhagen (postman-support-orbit, update-theme
+branch, by Guilherme Saueressig) was used as a reference for fonts and tokens.
 
 ------------------------------------------------------------------------------
-Internal provenance
+Third-party components
 ------------------------------------------------------------------------------
 
-Portions of the global navigation markup (templates/header.hbs) and styles
-(style.css) were adapted from Postman's internal marketing blog theme
-("postmodern"), a first-party Postman project. That navigation design is
-original Postman authorship and is included here under the Apache License,
-Version 2.0, as part of this Postman-owned project.
+Copenhagen's own dependencies (React, Zendesk Garden, and others) are listed
+in package.json and bundled into assets/*-bundle.js under their own licenses.
+
+- Postman global navbar and footer (<postman-navbar>, <postman-footer>)
+  First-party Postman web components, loaded at runtime from Postman's CDN.
+
+- Postman fonts (Inter, Degular Display, IBM Plex Mono)
+  Loaded at runtime from voyager.postman.com; not redistributed in this
+  repository.

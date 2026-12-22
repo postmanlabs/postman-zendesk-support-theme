@@ -1,0 +1,195 @@
+/***** Postman home page *****/
+// Hero, topic cards and "Still need help?" from the pre-Copenhagen home page,
+// plus Copenhagen's promoted articles and recent activity. Every rule is scoped
+// to .pm-home so the Postman type scale never reaches the Garden React modules
+// (request form, request list, service catalog) that render in the light DOM.
+
+.pm-home {
+  color: $pm-text;
+
+  h1,
+  h2 {
+    font-family: $heading_font;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.48px;
+    line-height: 1.16667;
+    margin: 0 0 16px;
+  }
+
+  h1 {
+    font-size: 36px;
+    line-height: 1;
+
+    @include tablet {
+      font-size: 48px;
+    }
+  }
+
+  h2 {
+    font-size: 28px;
+
+    @include tablet {
+      font-size: 36px;
+    }
+  }
+
+  p {
+    line-height: 1.625;
+    margin: 0 0 24px;
+  }
+}
+
+// Hero
+.pm-hero {
+  align-items: center;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 32px;
+  padding-bottom: 48px;
+  padding-top: 48px;
+
+  @include desktop {
+    flex-direction: row;
+    gap: 48px;
+    padding-bottom: 80px;
+    padding-top: 80px;
+  }
+
+  &__text {
+    flex: 1 1 50%;
+    width: 100%;
+  }
+
+  &__subtitle {
+    font-size: 20px;
+
+    @include tablet {
+      font-size: 22px;
+    }
+  }
+
+  &__art {
+    flex: 1 1 50%;
+    height: auto;
+    max-width: 320px;
+    width: 100%;
+
+    @include desktop {
+      max-width: 576px;
+    }
+  }
+
+  &__search {
+    max-width: 400px;
+
+    .search {
+      border-color: $pm-border-strong;
+      border-radius: $pm-radius;
+    }
+
+    .search input[type="search"],
+    .search .clear-button {
+      border-radius: $pm-radius;
+      font-size: 14px;
+      height: 40px;
+    }
+
+    .search input[type="search"] {
+      color: $pm-text;
+    }
+  }
+
+  &__status {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    #pm-status:empty {
+      display: none;
+    }
+  }
+}
+
+.pm-home .pm-hero__status {
+  margin: 24px 0 0;
+}
+
+// Sections
+.pm-section {
+  padding-bottom: 48px;
+
+  @include desktop {
+    padding-bottom: 80px;
+  }
+
+  & + .pm-section {
+    border-top: 1px solid $pm-border;
+    padding-top: 48px;
+
+    @include desktop {
+      padding-top: 80px;
+    }
+  }
+}
+
+// Cards (6 topics, 3 "Still need help?")
+.pm-cards {
+  display: grid;
+  gap: 40px 48px;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pm-card {
+  display: flex;
+  flex-direction: column;
+
+  &__icon {
+    align-self: flex-start;
+    height: 50px;
+    margin-bottom: 28px;
+    width: auto;
+  }
+
+  &__title {
+    font-family: $pm-font-text;
+    font-size: 20px;
+    font-weight: $font-weight-semibold;
+    margin: 0 0 16px;
+  }
+
+  p {
+    flex: 1 0 auto; // keeps the links on one baseline per row
+  }
+
+  // Spacing lives on the link: a global `li > p:last-of-type` rule (Zendesk-injected,
+  // not in this theme) zeroes the paragraph's bottom margin and outranks .pm-home p.
+  &__link {
+    color: $pm-link;
+    margin-top: 24px;
+
+    &:visited {
+      color: $pm-link;
+    }
+  }
+}
+
+// Copenhagen extras
+.pm-promoted .promoted-articles-item a {
+  color: $pm-link;
+}
+
+.pm-activity .recent-activity-header {
+  text-align: left;
+}

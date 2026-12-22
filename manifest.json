@@ -1,8 +1,8 @@
 {
-  "name": "post-zen",
+  "name": "Postman Support Center",
   "author": "Postman Product Engineering",
-  "version": "1.41.1",
-  "api_version": 2,
+  "version": "3.0.0",
+  "api_version": 4,
   "default_locale": "en-us",
   "settings": [
     {
@@ -13,7 +13,7 @@
           "type": "color",
           "description": "brand_color_description",
           "label": "brand_color_label",
-          "value": "rgba(255, 108, 55, 1)"
+          "value": "#FF6C37"
         },
         {
           "identifier": "brand_text_color",
@@ -27,28 +27,28 @@
           "type": "color",
           "description": "text_color_description",
           "label": "text_color_label",
-          "value": "#2F3941"
+          "value": "#212121"
         },
         {
           "identifier": "link_color",
           "type": "color",
           "description": "link_color_description",
           "label": "link_color_label",
-          "value": "rgba(31, 115, 183, 1)"
+          "value": "#0265D2"
         },
         {
           "identifier": "hover_link_color",
           "type": "color",
           "description": "hover_link_color_description",
           "label": "hover_link_color_label",
-          "value": "#0F3554"
+          "value": "#0265D2"
         },
         {
           "identifier": "visited_link_color",
           "type": "color",
           "description": "visited_link_color_description",
           "label": "visited_link_color_label",
-          "value": "rgba(31, 115, 183, 1)"
+          "value": "#0265D2"
         },
         {
           "identifier": "background_color",
@@ -67,8 +67,11 @@
           "type": "list",
           "description": "heading_font_description",
           "label": "heading_font_label",
-          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
           "options": [
+            {
+              "label": "Postman (Degular Display)",
+              "value": "'Degular-Display-Semibold', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+            },
             {
               "label": "System",
               "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -96,10 +99,6 @@
             {
               "label": "Courier New",
               "value": "'Courier New', Courier, monospace"
-            },
-            {
-              "label": "Degular Display Semibold",
-              "value": "'Degular display semibold', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
             },
             {
               "label": "Futura",
@@ -130,14 +129,6 @@
               "value": "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif"
             },
             {
-              "label": "Inter",
-              "value": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-            },
-            {
-              "label": "Inter Semibold",
-              "value": "'Inter Semibold', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-            },
-            {
               "label": "Lucida Grande",
               "value": "'Lucida Grande', 'Lucida Sans', 'Lucida Sans Unicode', sans-serif"
             },
@@ -145,15 +136,19 @@
               "label": "Trebuchet MS",
               "value": "'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif"
             }
-          ]
+          ],
+          "value": "'Degular-Display-Semibold', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
         },
         {
           "identifier": "text_font",
           "type": "list",
           "description": "text_font_description",
           "label": "text_font_label",
-          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
           "options": [
+            {
+              "label": "Postman (Inter)",
+              "value": "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+            },
             {
               "label": "System",
               "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -181,10 +176,6 @@
             {
               "label": "Courier New",
               "value": "'Courier New', Courier, monospace"
-            },
-            {
-              "label": "Degular Display Semibold",
-              "value": "'Degular Display Semibold', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
             },
             {
               "label": "Futura",
@@ -215,10 +206,6 @@
               "value": "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif"
             },
             {
-              "label": "Inter",
-              "value": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-            },
-            {
               "label": "Lucida Grande",
               "value": "'Lucida Grande', 'Lucida Sans', 'Lucida Sans Unicode', sans-serif"
             },
@@ -226,7 +213,8 @@
               "label": "Trebuchet MS",
               "value": "'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif"
             }
-          ]
+          ],
+          "value": "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
         }
       ]
     },
@@ -274,6 +262,12 @@
           "type": "file",
           "description": "community_image_description",
           "label": "community_image_label"
+        },
+        {
+          "identifier": "service_catalog_hero_image",
+          "type": "file",
+          "description": "service_catalog_hero_image_description",
+          "label": "service_catalog_hero_image_label"
         }
       ]
     },
@@ -291,7 +285,7 @@
           "identifier": "scoped_kb_search",
           "type": "checkbox",
           "description": "scoped_knowledge_base_search_description",
-          "label": "scoped_knowledge_base_search_label",
+          "label": "scoped_knowledge_base_search_label_v2",
           "value": true
         },
         {
@@ -337,7 +331,7 @@
           "type": "checkbox",
           "description": "article_comments_description",
           "label": "article_comments_label",
-          "value": true
+          "value": false
         },
         {
           "identifier": "show_follow_article",
@@ -413,14 +407,26 @@
       ]
     },
     {
-      "label": "request_list_group_label",
+      "label": "show_suggested_articles_label",
       "variables": [
         {
-          "identifier": "request_list_beta",
+          "identifier": "show_suggested_articles",
           "type": "checkbox",
-          "description": "request_list_beta_description",
-          "label": "request_list_beta_label",
-          "value": false
+          "description": "show_suggested_articles_in_new_request_form_description",
+          "label": "show_suggested_articles_label",
+          "value": true
+        }
+      ]
+    },
+    {
+      "label": "request_page_group_label",
+      "variables": [
+        {
+          "identifier": "filter_ticket_fields_by_brand",
+          "type": "checkbox",
+          "description": "filter_ticket_fields_by_brand_description",
+          "label": "filter_ticket_fields_by_brand_label",
+          "value": true
         }
       ]
     }

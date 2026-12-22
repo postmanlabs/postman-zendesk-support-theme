@@ -1,0 +1,72 @@
+/***** Postman widgets: status line and alert banner *****/
+
+// Status line (#pm-status, src/postman/status.js)
+.icon-indicator {
+  display: inline-block;
+  margin-inline-end: 8px;
+  vertical-align: -2px;
+
+  &.status-green { color: #26b47f; }
+  &.status-yellow { color: #ffb400; }
+  &.status-red { color: #ed4848; }
+  &.status-blue { color: #097bed; }
+}
+
+// Alert banner (.alertbox, src/postman/alerts.js)
+.ns-box {
+  background-color: #e7f0ff;
+  display: flex;
+  justify-content: center;
+  position: relative;
+
+  a {
+    color: $pm-link;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.ns-box-inner {
+  color: $pm-text;
+  font-size: 14px;
+  margin: auto;
+  padding: 12px 48px;
+  text-align: center;
+}
+
+.ns-close {
+  background: none;
+  border: 0;
+  border-radius: $pm-radius;
+  cursor: pointer;
+  height: 24px;
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  width: 24px;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #e6e6e6;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &::before,
+  &::after {
+    background: $pm-text-muted;
+    content: "";
+    height: 60%;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    width: 2px;
+  }
+
+  &::before { transform: translate(-50%, -50%) rotate(45deg); }
+  &::after { transform: translate(-50%, -50%) rotate(-45deg); }
+}

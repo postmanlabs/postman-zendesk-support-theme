@@ -1,0 +1,39 @@
+/***** Postman design tokens *****/
+// Fixed Postman values, taken from the pre-Copenhagen theme. Anything an admin
+// can change in Guide (brand, text, link colors, fonts) stays on the manifest
+// setting variables ($brand_color, $text_color, $link_color, $text_font, ...).
+// zass passes those through as literals: use zass-darken()/zass-lighten() on
+// them, never Sass color functions.
+
+// Colors
+$pm-orange: #ff6c37;
+$pm-orange-hover: #e05320;
+$pm-text: #212121;
+$pm-text-muted: #6b6b6b;
+$pm-text-subtle: #a6a6a6;
+$pm-link: #0265d2;
+$pm-border: #e6e6e6;
+$pm-border-strong: #ddd;
+$pm-border-menu: #ededed;
+$pm-bg-subtle: #f9f9f9;
+$pm-bg-hover: #f2f2f2;
+$pm-focus: #74aef6;
+
+// Type
+$pm-font-text: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+$pm-font-display: "Degular-Display-Semibold", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+$pm-font-mono: "IBM Plex Mono", monospace;
+
+// Shape
+$pm-radius: 4px;
+$pm-radius-lg: 10px;
+$pm-shadow-menu: rgba(0, 0, 0, 0.24) 0 16px 24px -8px;
+
+// Layout
+$pm-support-bar-height: 52px;
+
+// Stacking. The Support Center bar is sticky; the global <postman-navbar>
+// mega-menus and mobile drawer hang below the navbar and must cover it.
+// Both stay below Zendesk and Garden modals.
+$pm-z-support-bar: 1020;
+$pm-z-navbar: 1030;
