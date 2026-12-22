@@ -17,8 +17,20 @@
 
     1. `{{#if signed_in}}signed-in {{/if}}` on the <postman-navbar> opening tag,
        so Zendesk's server-side flag drives the component's signed-in state.
-    2. The two slot blocks re-inserted between </template> and
-       </postman-navbar> below.
+    2. In both account fallbacks (`account-mobile` and `account` slots), the
+       Sign In + Sign Up iterable is wrapped in `{{#if signed_in}}…{{else}}…{{/if}}`
+       with a hand-built Launch Postman branch. The artifact is prerendered
+       signed-out only, and Lit hydration keeps server DOM whose template digest
+       matches (it does not rewrite text or hrefs), so without this a signed-in
+       visitor keeps seeing Sign In. The Launch Postman markup mirrors the
+       bundle's `_account()` signed-in branch; re-check it on a version bump.
+
+  No account slots are passed in, so the component renders its own account
+  fallback, keyed off `signed-in` (same as www-next's LoginCheck): Contact Sales
+  + Sign In + Sign Up for Free when signed out, Contact Sales + Launch Postman
+  when signed in. Passing slots would override that fallback and ignore the
+  attribute. Support Center account links (Sign in, My requests, Sign out) live
+  only in the secondary nav below; slotting them here too duplicated them.
 
   Then update the version and integrity hash in templates/document_head.hbs —
   they must match this artifact's version. No build step, no npm, no Node; the
@@ -34,7 +46,7 @@
   resolve to absolute https://www.postman.com/... URLs, matching what the
   hand-written nav did.
 
-  Verified safe for Handlebars: the fragment contains zero {{ or }} sequences,
+  Verified safe for Handlebars: the upstream fragment contains zero {{ or }} sequences,
   so nothing in it is parsed as a Handlebars expression.
 
   The support-specific secondary nav below — Sign in / My requests / Discord and
@@ -2345,7 +2357,14 @@
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://www.postman.com/company/contact-sales/&quot;}"
         ><!--lit-part-->Contact Sales<!--/lit-part--></a
       ><!--/lit-part-->
-      <!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+      {{#if signed_in}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+        class="acct acct-primary"
+        part="account-link"
+        href="https://go.postman.co/home"
+        data-track-entity="navigation.header.launch_postman.click"
+        
+        ><!--lit-part-->Launch Postman<!--/lit-part--></a
+      ><!--/lit-part--><!--/lit-part-->{{else}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
         class="acct acct-secondary"
         part="account-link"
         href="https://identity.getpostman.com/login"
@@ -2359,7 +2378,7 @@
         data-track-entity="navigation.header.sign_up_for_free.click"
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://identity.getpostman.com/signup&quot;}"
         ><!--lit-part-->Sign Up for Free<!--/lit-part--></a
-      ><!--/lit-part--><!--/lit-part-->
+      ><!--/lit-part--><!--/lit-part-->{{/if}}
     </div><!--/lit-part--></slot>
                 </div>
                 <div class="drawer-local">
@@ -2381,7 +2400,14 @@
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://www.postman.com/company/contact-sales/&quot;}"
         ><!--lit-part-->Contact Sales<!--/lit-part--></a
       ><!--/lit-part-->
-      <!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+      {{#if signed_in}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
+        class="acct acct-primary"
+        part="account-link"
+        href="https://go.postman.co/home"
+        data-track-entity="navigation.header.launch_postman.click"
+        
+        ><!--lit-part-->Launch Postman<!--/lit-part--></a
+      ><!--/lit-part--><!--/lit-part-->{{else}}<!--lit-part--><!--lit-part 4fWxfQ63wAc=--><!--lit-node 0--><a
         class="acct acct-secondary"
         part="account-link"
         href="https://identity.getpostman.com/login"
@@ -2395,7 +2421,7 @@
         data-track-entity="navigation.header.sign_up_for_free.click"
         data-cdp="{&quot;event&quot;:&quot;CTA Clicked&quot;,&quot;type&quot;:&quot;button&quot;,&quot;location&quot;:&quot;head&quot;,&quot;destination&quot;:&quot;https://identity.getpostman.com/signup&quot;}"
         ><!--lit-part-->Sign Up for Free<!--/lit-part--></a
-      ><!--/lit-part--><!--/lit-part-->
+      ><!--/lit-part--><!--/lit-part-->{{/if}}
     </div><!--/lit-part--></slot>
             </div>
             <!--lit-node 21--><button
@@ -2420,28 +2446,6 @@
         </div>
       </nav>
     <!--/lit-part--></template>
-  <div slot="account" class="pm-support-account">
-    {{#if signed_in}}
-      <a class="nav-link uber-nav" href="https://support.postman.com/hc/en-us/requests"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'my-requests');">My requests</a>
-      <a class="nav-link uber-nav" href="https://support.postman.com/access/logout?return_to=https%3A%2F%2Fsupport.postman.com%2Fhc%2Fen-us"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-out');">Sign out</a>
-    {{else}}
-      <a class="nav-link uber-nav" href="/hc/en-us/signin"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-in');">Sign in</a>
-    {{/if}}
-  </div>
-  <div slot="account-mobile" class="pm-support-account">
-    {{#if signed_in}}
-      <a class="nav-link uber-nav" href="https://support.postman.com/hc/en-us/requests"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'my-requests');">My requests</a>
-      <a class="nav-link uber-nav" href="https://support.postman.com/access/logout?return_to=https%3A%2F%2Fsupport.postman.com%2Fhc%2Fen-us"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-out');">Sign out</a>
-    {{else}}
-      <a class="nav-link uber-nav" href="/hc/en-us/signin"
-        onClick="ga('send', 'event', 'global-navbar', 'Click', 'sign-in');">Sign in</a>
-    {{/if}}
-  </div>
 </postman-navbar><!--/lit-part-->
 
 

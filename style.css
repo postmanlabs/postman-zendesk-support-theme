@@ -946,6 +946,13 @@ button.isDisabled {
   max-width: 650px;
 }
 
+/* Copenhagen v4 React request form (Zendesk Garden). Garden's theme maps our
+   color settings but not fonts, and its components set a system font stack at
+   class level. Inherit so fields match the Inter body font. */
+#new-request-form [data-garden-id] {
+  font-family: inherit;
+}
+
 .form-field ~ .form-field {
   margin-top: 25px;
 }
@@ -6015,6 +6022,16 @@ input[type='search']::placeholder {
 	background-color: #ffffff !important;
 	position: relative;
 	z-index: 2147483647;
+}
+
+/* Global <postman-navbar>: its mega-menu and mobile drawer hang below the bar,
+   over the sticky .nav-secondary (z-index 1020). The host had no stacking
+   context, so the shadow <nav> (z-index 55) lost and the panel showed behind
+   the Support Center bar. 1030 = Bootstrap's fixed layer: above sticky, below
+   modals (1050+). */
+postman-navbar {
+	position: relative;
+	z-index: 1030;
 }
 
 .nav-secondary {
