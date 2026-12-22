@@ -1,0 +1,221 @@
+/***** Postman article page *****/
+// Layout and copy styling from the pre-Copenhagen article page: content on the
+// left, "Other articles in this section" on the right, Postman type scale in
+// the body, star bullets, left-aligned votes and request callout.
+
+// Breadcrumbs (all pages that use the sub-nav)
+.breadcrumbs li {
+  color: $pm-text-subtle;
+  font-size: 14px;
+
+  + li::before {
+    content: "/" / "";
+  }
+
+  a,
+  a:visited {
+    color: #969696;
+  }
+}
+
+.sub-nav {
+  min-height: 0;
+  padding-bottom: 16px;
+}
+
+// Layout: article first, sidebar on the right (desktop)
+.article-container {
+  @include desktop {
+    gap: 48px;
+  }
+
+  .article {
+    @include desktop {
+      flex: 1 1 auto;
+      max-width: none;
+      min-width: 0;
+      padding: 0;
+    }
+  }
+
+  .article-sidebar {
+    @include desktop {
+      flex: 0 0 290px;
+      order: 2;
+    }
+  }
+}
+
+.article-sidebar {
+  .sidenav-title {
+    color: $pm-text;
+    font-family: $pm-font-text;
+    font-size: 16px;
+    font-weight: $font-weight-semibold;
+  }
+
+  li {
+    margin: 0 0 4px;
+  }
+
+  .sidenav-item {
+    border-radius: $pm-radius;
+    color: $pm-text-muted;
+    display: block;
+    padding: 6px 16px 6px 8px;
+
+    &:visited {
+      color: $pm-text-muted;
+    }
+
+    &:hover,
+    &.current-article {
+      background: $pm-border;
+      color: $pm-text-muted;
+      text-decoration: none;
+    }
+  }
+}
+
+// Header
+.article-header {
+  margin-bottom: 24px;
+}
+
+.article-title {
+  font-size: 36px;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.48px;
+  line-height: 1.16667;
+}
+
+.article-meta .meta-data {
+  color: $pm-text-muted;
+  font-size: 14px;
+}
+
+// Body copy
+.article-body {
+  color: $pm-text;
+  font-size: 16px;
+  line-height: 1.625;
+
+  h2,
+  h3,
+  h4 {
+    font-family: $heading_font;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.48px;
+    line-height: 1.16667;
+    margin: 48px 0 24px;
+
+    // Articles wrap headings in <strong>; Degular only ships one weight.
+    strong,
+    b {
+      font-weight: inherit;
+    }
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  h3 {
+    font-size: 28px;
+  }
+
+  h4 {
+    font-size: 20px;
+  }
+
+  ol {
+    padding-left: 18px;
+  }
+
+  ol > li {
+    margin-bottom: 24px;
+    padding-left: 8px;
+  }
+
+  // Postman star bullets (top-level and nested unordered lists)
+  ul {
+    padding-left: 0;
+  }
+
+  ul > li {
+    background: url("https://voyager.postman.com/icon/starburst-four-point.svg") no-repeat 0 6px / 10px;
+    list-style: none;
+    margin: 24px 0;
+    padding-left: 24px;
+  }
+
+  :not(pre) > code {
+    background: $pm-bg-subtle;
+    border: 1px solid $pm-border-strong;
+    border-radius: 3px;
+    margin: 0 2px;
+    padding: 0 5px;
+  }
+}
+
+// Footer: votes and request callout, left-aligned
+.article-votes {
+  border-top-color: $pm-border;
+  text-align: left;
+
+  &-question {
+    font-family: $pm-font-text;
+    font-size: 16px;
+    font-weight: $font-weight-semibold;
+    margin-bottom: 16px;
+  }
+
+  // The "0 out of 0 found this helpful" label was hidden on the old theme;
+  // keep it for screen readers.
+  &-count {
+    @include visually-hidden;
+  }
+}
+
+.article-vote {
+  background: #fff;
+  border: 1px solid $pm-border-strong;
+  border-radius: $pm-radius;
+  color: $pm-text;
+  font-weight: $font-weight-semibold;
+  margin: 0 8px 0 0;
+
+  &:hover,
+  &:focus,
+  &.button-primary {
+    background: $pm-bg-hover;
+    border-color: $pm-border-strong;
+    color: $pm-text;
+  }
+}
+
+.article-more-questions {
+  border-bottom: 1px solid $pm-border;
+  border-top: 1px solid $pm-border;
+  margin: 0;
+  padding: 24px 0;
+  text-align: left;
+
+  a {
+    color: $pm-link;
+    text-decoration: none;
+
+    &:visited {
+      color: $pm-link;
+    }
+  }
+}
+
+.article-relatives {
+  .recent-articles-title,
+  .related-articles-title {
+    font-family: $pm-font-text;
+    font-size: 16px;
+    font-weight: $font-weight-semibold;
+  }
+}

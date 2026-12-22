@@ -2,13 +2,6 @@
 <div class="container">
   <div class="sub-nav">
     {{breadcrumbs}}
-    <div class="search-container">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
-        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
-        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
-      </svg>
-      {{search scoped=settings.scoped_kb_search submit=false}}
-    </div>
   </div>
 
   <div class="article-container" id="article-container">
@@ -24,7 +17,7 @@
             </svg>
           </button>
           <span id="section-articles-title" class="collapsible-sidebar-title sidenav-title">
-            {{t 'articles_in_section'}}
+            Other articles in this section
           </span>
           <div class="collapsible-sidebar-body">
             <ul>
@@ -80,8 +73,7 @@
               {{#is article.created_at article.edited_at}}
                 <span class="meta-data">{{date article.created_at timeago=true}}</span>
               {{else}}
-                <span class="meta-data">{{date article.edited_at timeago=true}}</span>
-                <span class="meta-data">{{t 'updated'}}</span>
+                <span class="meta-data">{{t 'updated'}} {{date article.edited_at timeago=true}}</span>
               {{/is}}
             </div>
           </div>

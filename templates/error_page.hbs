@@ -1,21 +1,29 @@
-<div class="container-divider"></div>
-<div id="main-content" class="error-page">
-  <h1>{{t 'oops'}}</h1>
+<div id="main-content" class="container pm-error">
+  <div class="pm-error__text">
+    {{#is error 'unauthorized'}}
+      <h1>Whoops! Looks like you’re not signed in</h1>
+      <p class="pm-error__subtitle">Please sign in to submit a request or reach out to us via email.</p>
+      <div class="pm-error__actions">
+        {{#link 'sign_in' class='pm-button pm-button--secondary'}}Sign In{{/link}}
+        <a class="pm-button pm-button--primary" href="mailto:help@postman.com">Contact support</a>
+      </div>
+    {{else}}
+      <h1>{{t 'oops'}}</h1>
 
-  {{#is error 'unauthorized'}}
-    <h2>{{link 'sign_in'}}</h2>
-  {{/is}}
+      {{#is error 'forbidden'}}
+        <p class="pm-error__subtitle">{{t 'not_authorized'}}</p>
+      {{/is}}
 
-  {{#is error 'forbidden'}}
-    <h2>{{t 'not_authorized'}}</h2>
-  {{/is}}
+      {{#is error 'not_found'}}
+        <p class="pm-error__subtitle">{{t 'nonexistent_page'}}</p>
+        <p>{{t 'mistyped_address_or_moved_page'}}</p>
+      {{/is}}
 
-  {{#is error 'not_found'}}
-    <h2>{{t 'nonexistent_page'}}</h2>
-    <p>{{t 'mistyped_address_or_moved_page'}}</p>
-  {{/is}}
-
-  {{#link 'help_center'}}
-    {{t 'back_to_homepage'}}
-  {{/link}}
+      <div class="pm-error__actions">
+        {{#link 'help_center' class='pm-button pm-button--primary'}}{{t 'back_to_homepage'}}{{/link}}
+      </div>
+    {{/is}}
+  </div>
+  <img class="pm-error__art" src="https://voyager.postman.com/illustration/communication-postmanaut-laptop-postman-illustration.svg"
+    alt="Postman astronaut typing on laptop. Illustration." width="560" height="420">
 </div>

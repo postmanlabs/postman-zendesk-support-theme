@@ -5145,3 +5145,491 @@ postman-navbar {
 .ns-close::after {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
+
+/***** Postman home page *****/
+.pm-home {
+  color: #212121;
+}
+.pm-home h1,
+.pm-home h2 {
+  font-family: $heading_font;
+  font-weight: 600;
+  letter-spacing: 0.48px;
+  line-height: 1.16667;
+  margin: 0 0 16px;
+}
+.pm-home h1 {
+  font-size: 36px;
+  line-height: 1;
+}
+@media (min-width: 768px) {
+  .pm-home h1 {
+    font-size: 48px;
+  }
+}
+.pm-home h2 {
+  font-size: 28px;
+}
+@media (min-width: 768px) {
+  .pm-home h2 {
+    font-size: 36px;
+  }
+}
+.pm-home p {
+  line-height: 1.625;
+  margin: 0 0 24px;
+}
+
+.pm-hero {
+  align-items: center;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 32px;
+  padding-bottom: 48px;
+  padding-top: 48px;
+}
+@media (min-width: 1024px) {
+  .pm-hero {
+    flex-direction: row;
+    gap: 48px;
+    padding-bottom: 80px;
+    padding-top: 80px;
+  }
+}
+.pm-hero__text {
+  flex: 1 1 50%;
+  width: 100%;
+}
+.pm-hero__subtitle {
+  font-size: 20px;
+}
+@media (min-width: 768px) {
+  .pm-hero__subtitle {
+    font-size: 22px;
+  }
+}
+.pm-hero__art {
+  flex: 1 1 50%;
+  height: auto;
+  max-width: 320px;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .pm-hero__art {
+    max-width: 576px;
+  }
+}
+.pm-hero__search {
+  max-width: 400px;
+}
+.pm-hero__search .search {
+  border-color: #ddd;
+  border-radius: 4px;
+}
+.pm-hero__search .search input[type=search],
+.pm-hero__search .search .clear-button {
+  border-radius: 4px;
+  font-size: 14px;
+  height: 40px;
+}
+.pm-hero__search .search input[type=search] {
+  color: #212121;
+}
+.pm-hero__status {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pm-hero__status #pm-status:empty {
+  display: none;
+}
+
+.pm-home .pm-hero__status {
+  margin: 24px 0 0;
+}
+
+.pm-section {
+  padding-bottom: 48px;
+}
+@media (min-width: 1024px) {
+  .pm-section {
+    padding-bottom: 80px;
+  }
+}
+.pm-section + .pm-section {
+  border-top: 1px solid #e6e6e6;
+  padding-top: 48px;
+}
+@media (min-width: 1024px) {
+  .pm-section + .pm-section {
+    padding-top: 80px;
+  }
+}
+
+.pm-cards {
+  display: grid;
+  gap: 40px 48px;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .pm-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .pm-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pm-card {
+  display: flex;
+  flex-direction: column;
+}
+.pm-card__icon {
+  align-self: flex-start;
+  height: 50px;
+  margin-bottom: 28px;
+  width: auto;
+}
+.pm-card__title {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.pm-card p {
+  flex: 1 0 auto;
+}
+.pm-card__link {
+  color: #0265d2;
+  margin-top: 24px;
+}
+.pm-card__link:visited {
+  color: #0265d2;
+}
+
+.pm-promoted .promoted-articles-item a {
+  color: #0265d2;
+}
+
+.pm-activity .recent-activity-header {
+  text-align: left;
+}
+
+/***** Postman article page *****/
+.breadcrumbs li {
+  color: #a6a6a6;
+  font-size: 14px;
+}
+.breadcrumbs li + li::before {
+  content: "/"/"";
+}
+.breadcrumbs li a,
+.breadcrumbs li a:visited {
+  color: #969696;
+}
+
+.sub-nav {
+  min-height: 0;
+  padding-bottom: 16px;
+}
+
+@media (min-width: 1024px) {
+  .article-container {
+    gap: 48px;
+  }
+}
+@media (min-width: 1024px) {
+  .article-container .article {
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .article-container .article-sidebar {
+    flex: 0 0 290px;
+    order: 2;
+  }
+}
+
+.article-sidebar .sidenav-title {
+  color: #212121;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+.article-sidebar li {
+  margin: 0 0 4px;
+}
+.article-sidebar .sidenav-item {
+  border-radius: 4px;
+  color: #6b6b6b;
+  display: block;
+  padding: 6px 16px 6px 8px;
+}
+.article-sidebar .sidenav-item:visited {
+  color: #6b6b6b;
+}
+.article-sidebar .sidenav-item:hover, .article-sidebar .sidenav-item.current-article {
+  background: #e6e6e6;
+  color: #6b6b6b;
+  text-decoration: none;
+}
+
+.article-header {
+  margin-bottom: 24px;
+}
+
+.article-title {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.48px;
+  line-height: 1.16667;
+}
+
+.article-meta .meta-data {
+  color: #6b6b6b;
+  font-size: 14px;
+}
+
+.article-body {
+  color: #212121;
+  font-size: 16px;
+  line-height: 1.625;
+}
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  font-family: $heading_font;
+  font-weight: 600;
+  letter-spacing: 0.48px;
+  line-height: 1.16667;
+  margin: 48px 0 24px;
+}
+.article-body h2 strong,
+.article-body h2 b,
+.article-body h3 strong,
+.article-body h3 b,
+.article-body h4 strong,
+.article-body h4 b {
+  font-weight: inherit;
+}
+.article-body h2 {
+  font-size: 32px;
+}
+.article-body h3 {
+  font-size: 28px;
+}
+.article-body h4 {
+  font-size: 20px;
+}
+.article-body ol {
+  padding-left: 18px;
+}
+.article-body ol > li {
+  margin-bottom: 24px;
+  padding-left: 8px;
+}
+.article-body ul {
+  padding-left: 0;
+}
+.article-body ul > li {
+  background: url("https://voyager.postman.com/icon/starburst-four-point.svg") no-repeat 0 6px/10px;
+  list-style: none;
+  margin: 24px 0;
+  padding-left: 24px;
+}
+.article-body :not(pre) > code {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  margin: 0 2px;
+  padding: 0 5px;
+}
+
+.article-votes {
+  border-top-color: #e6e6e6;
+  text-align: left;
+}
+.article-votes-question {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.article-votes-count {
+  border: 0;
+  clip: rect(0 0 0 0);
+  -webkit-clip-path: inset(50%);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
+}
+
+.article-vote {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #212121;
+  font-weight: 600;
+  margin: 0 8px 0 0;
+}
+.article-vote:hover, .article-vote:focus, .article-vote.button-primary, .split-button button.article-vote:hover, .section-subscribe button.article-vote[data-selected=true], .article-subscribe button.article-vote[data-selected=true], .requests-table-toolbar .organization-subscribe button.article-vote[data-selected=true], .subscriptions-subscribe button.article-vote[data-selected=true] {
+  background: #f2f2f2;
+  border-color: #ddd;
+  color: #212121;
+}
+
+.article-more-questions {
+  border-bottom: 1px solid #e6e6e6;
+  border-top: 1px solid #e6e6e6;
+  margin: 0;
+  padding: 24px 0;
+  text-align: left;
+}
+.article-more-questions a {
+  color: #0265d2;
+  text-decoration: none;
+}
+.article-more-questions a:visited {
+  color: #0265d2;
+}
+
+.article-relatives .recent-articles-title,
+.article-relatives .related-articles-title {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/***** Postman buttons and smaller pages *****/
+.pm-button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1.5;
+  padding: 6px 16px;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+  white-space: nowrap;
+}
+.pm-button:hover, .pm-button:focus, .pm-button:active {
+  text-decoration: none;
+}
+.pm-button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px $brand_color;
+}
+.pm-button--primary, .pm-button--primary:visited {
+  background: #ff6c37;
+  color: #fff;
+}
+.pm-button--primary:hover, .pm-button--primary:focus {
+  background: #e05320;
+  color: #fff;
+}
+.pm-button--secondary, .pm-button--secondary:visited {
+  background: #f2f2f2;
+  border-color: #ddd;
+  color: #212121;
+}
+.pm-button--secondary:hover, .pm-button--secondary:focus {
+  background: #e6e6e6;
+  color: #212121;
+}
+
+.pm-error {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 80px;
+  padding-top: 80px;
+}
+@media (min-width: 1024px) {
+  .pm-error {
+    flex-direction: row;
+    gap: 64px;
+  }
+}
+.pm-error__text {
+  flex: 1 1 45%;
+}
+.pm-error__text h1 {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.16667;
+  margin-bottom: 24px;
+}
+@media (min-width: 768px) {
+  .pm-error__text h1 {
+    font-size: 48px;
+  }
+}
+.pm-error__subtitle {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+.pm-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pm-error__art {
+  flex: 1 1 55%;
+  height: auto;
+  max-width: 100%;
+}
+
+.search-results-subheading {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.48px;
+}
+
+.search-result-title {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: normal;
+}
+.search-result-title a,
+.search-result-title a:visited {
+  color: #0265d2;
+}
+
+.page-header h1 {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.48px;
+}
+
+.section-tree-title {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+.section-tree-title a,
+.section-tree-title a:visited {
+  color: #212121;
+}
+
+[data-garden-id]:not([data-garden-id*=code]) {
+  font-family: inherit;
+}
