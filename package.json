@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "repository": "git@github.com:zendesk/copenhagen_theme.git",
   "scripts": {
+    "setup": "node .yarn/releases/yarn-4.10.3.cjs install",
+    "dev": "npm start",
     "start": "concurrently -k -r 'rollup -c -w' 'wait-on script.js style.css && zcli themes:preview'",
     "build": "NODE_ENV=production rollup -c",
     "prebuild": "rm -f assets/*-bundle.js",
@@ -13,7 +15,8 @@
     "test-a11y": "node bin/lighthouse/index.js",
     "i18n:extract": "node bin/extract-strings.mjs",
     "i18n:update-translations": "node bin/update-modules-translations.mjs",
-    "zcli": "zcli"
+    "zcli": "zcli",
+    "restart": "lsof -ti:4567 | xargs kill"
   },
   "dependencies": {
     "@zendesk/help-center-wysiwyg": "2.0.1",

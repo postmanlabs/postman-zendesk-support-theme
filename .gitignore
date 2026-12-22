@@ -14,3 +14,8 @@ coverage/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Postman local files (never commit)
+.zat
+.env
+CLAUDE.local.md

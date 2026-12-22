@@ -1,0 +1,34 @@
+Postman Support Center theme for Zendesk Guide ("post-zen")
+Copyright 2026 Postman, Inc.
+
+This product is licensed under the Apache License, Version 2.0. A copy of the
+license is provided in the LICENSE file at the root of this repository.
+
+------------------------------------------------------------------------------
+Based on Zendesk Copenhagen
+------------------------------------------------------------------------------
+
+This theme is built on Copenhagen v4.60.0, the default Zendesk Guide theme.
+Copyright Zendesk, Inc. Licensed under the Apache License, Version 2.0.
+https://github.com/zendesk/copenhagen_theme
+
+Postman changes: navigation, footer, home and error page copy, styles under
+styles/_postman-*.scss, scripts under src/postman/, analytics and widget
+integrations in templates/document_head.hbs, and theme settings defaults.
+
+The first Postman port of Copenhagen (postman-support-orbit, update-theme
+branch, by Guilherme Saueressig) was used as a reference for fonts and tokens.
+
+------------------------------------------------------------------------------
+Third-party components
+------------------------------------------------------------------------------
+
+Copenhagen's own dependencies (React, Zendesk Garden, and others) are listed
+in package.json and bundled into assets/*-bundle.js under their own licenses.
+
+- Postman global navbar and footer (<postman-navbar>, <postman-footer>)
+  First-party Postman web components, loaded at runtime from Postman's CDN.
+
+- Postman fonts (Inter, Degular Display, IBM Plex Mono)
+  Loaded at runtime from voyager.postman.com; not redistributed in this
+  repository.

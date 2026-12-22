@@ -86,3 +86,13 @@ Translations stored in `src/modules/[module]/translations/`.
 ## APIs
 
 Use only public REST APIs documented at https://developer.zendesk.com/api-reference/
+
+## Postman fork
+
+This repo is Postman's Support Center theme built on a Copenhagen snapshot (see `NOTICE` for the version).
+
+- Install with `npm run setup` (vendored Yarn 4); run with `npm run dev`, `npm run build`, `npm test`.
+- Postman code lives in `styles/_postman-*.scss`, `src/postman/`, and the navbar/footer/integration blocks in `templates/header.hbs`, `templates/footer.hbs`, `templates/document_head.hbs`.
+- The `<postman-navbar>` block in `header.hbs` is a prerendered artifact. Read its header comment before editing.
+- Always commit build output (`style.css`, `script.js`, `assets/`) with source changes.
+- Public repo: never commit `.zat`, `.env`, tokens, or customer data.

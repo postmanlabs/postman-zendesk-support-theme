@@ -2,77 +2,43 @@ name: Checks
 
 on:
   pull_request:
-    branches:
-      - "*"
   push:
     branches:
-      - master
-      - beta
+      - develop
+
+permissions:
+  contents: read
 
 jobs:
-  commitlint:
-    name: Lint commit messages
-    if: ${{ github.event_name == 'pull_request' }}
+  checks:
+    name: Lint, test, build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: zendesk/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
       - name: Setup Node.js
-        uses: zendesk/setup-node@v3
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: '.nvmrc'
+          node-version-file: .nvmrc
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
-      - name: Lint all commit messages
+        run: yarn install --immutable
+      - name: Lint commit messages
+        if: ${{ github.event_name == 'pull_request' }}
         run: yarn commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
-  lint:
-    name: Lint JS files
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: zendesk/checkout@v3
-        with:
-          persist-credentials: false
-      - name: Setup Node.js
-        uses: zendesk/setup-node@v3
-        with:
-          node-version-file: '.nvmrc'
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-      - name: ESlint
+      - name: ESLint
         run: yarn eslint
-  test:
-    name: Test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: zendesk/checkout@v3
-        with:
-          persist-credentials: false
-      - name: Setup Node.js
-        uses: zendesk/setup-node@v3
-        with:
-          node-version-file: '.nvmrc'
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
       - name: Test
         run: yarn test
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: zendesk/checkout@v3
-        with:
-          persist-credentials: false
-      - name: Setup Node.js
-        uses: zendesk/setup-node@v3
-        with:
-          node-version-file: '.nvmrc'
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
       - name: Build
         run: yarn build
+      # Zendesk's GitHub import doesn't run a build, so the committed
+      # style.css, script.js and assets/*-bundle.js must match the source.
+      - name: Built files are committed
+        run: |
+          if ! git diff --exit-code --stat; then
+            echo "::error::Built files are stale. Run 'npm run build' and commit style.css, script.js and assets/."
+            exit 1
+          fi

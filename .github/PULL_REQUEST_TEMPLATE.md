@@ -1,18 +1,14 @@
 ## Description
 
-<!-- a summary of the changes introduced by this PR and the motivation behind them -->
+<!-- What changed and why. -->
 
 ## Screenshots
 
-<!-- (optional) when applicable, please include some screenshots or gifs that illustrate the changes -->
+<!-- Before/after for UI changes, signed in and signed out when relevant. -->
 
 ## Checklist
 
-- [ ] :green_book: all commit messages follow the [conventional commits](https://conventionalcommits.org/) standard
-- [ ] :arrow_left: changes are compatible with RTL direction
-- [ ] :wheelchair: Changes to the UI are [tested for accessibility](./../README.md#accessibility-testing) and compliant with [WCAG 2.1](https://www.w3.org/TR/WCAG21/).
-- [ ] :memo: changes are tested in Chrome, Firefox, Safari and Edge
-- [ ] :iphone: changes are responsive and tested in mobile
-- [ ] :+1: PR is approved by @zendesk/vikings
-
-<!-- More info about the contribution process can be found at https://github.com/zendesk/copenhagen_theme#contributing -->
+- [ ] Commit messages follow [conventional commits](https://conventionalcommits.org/)
+- [ ] `npm run build` ran and the built `style.css`, `script.js` and `assets/` are committed
+- [ ] Checked in `npm run dev` preview: desktop, mobile (<1150px), signed in and signed out
+- [ ] Browser console is clean (no navbar hydration errors)
