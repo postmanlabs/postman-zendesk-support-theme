@@ -147,3 +147,28 @@
 [data-garden-id]:not([data-garden-id*="code"]) {
   font-family: inherit;
 }
+
+// Sub-nav search (search results, requests, community): Postman input shape
+// in place of Copenhagen's rounded pill.
+.sub-nav .search-container {
+  .search {
+    border-color: $pm-border-strong;
+    border-radius: $pm-radius;
+  }
+
+  .search input[type="search"],
+  .search .clear-button {
+    border-radius: $pm-radius;
+    font-size: 14px;
+    height: 36px;
+  }
+
+  .search input[type="search"] {
+    color: $pm-text;
+  }
+}
+
+// Requests page: room between the sticky Support Center bar and the heading
+.my-activities-header {
+  padding-top: 32px;
+}

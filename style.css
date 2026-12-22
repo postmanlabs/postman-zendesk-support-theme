@@ -5633,3 +5633,21 @@ postman-navbar {
 [data-garden-id]:not([data-garden-id*=code]) {
   font-family: inherit;
 }
+
+.sub-nav .search-container .search {
+  border-color: #ddd;
+  border-radius: 4px;
+}
+.sub-nav .search-container .search input[type=search],
+.sub-nav .search-container .search .clear-button {
+  border-radius: 4px;
+  font-size: 14px;
+  height: 36px;
+}
+.sub-nav .search-container .search input[type=search] {
+  color: #212121;
+}
+
+.my-activities-header {
+  padding-top: 32px;
+}
