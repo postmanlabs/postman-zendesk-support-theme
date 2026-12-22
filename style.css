@@ -4917,3 +4917,157 @@ zd-summary-block {
 .is-service-catalog-preview [data-garden-id="chrome.subnav"] {
   display: none !important;
 }
+
+/***** Postman design tokens *****/
+/***** Postman global navbar + Support Center bar *****/
+postman-navbar {
+  display: block;
+  position: relative;
+  z-index: 1030;
+}
+
+.pm-support-bar-wrap {
+  background-color: #fff;
+  border-bottom: 1px solid #e6e6e6;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.header.pm-support-bar {
+  height: 52px;
+}
+
+.pm-support-bar__title {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: #212121;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 6px;
+  letter-spacing: -0.25px;
+  line-height: 1.4;
+  padding: 0;
+}
+.pm-support-bar__title:hover {
+  color: #6b6b6b;
+}
+
+.dropdown-menu.pm-topics {
+  border: 1px solid #ededed;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0 16px 24px -8px;
+  margin-top: 10px;
+  padding: 10px;
+  width: 520px;
+}
+@media (max-width: 768px) {
+  .dropdown-menu.pm-topics {
+    width: calc(100vw - 10%);
+  }
+}
+
+.dropdown-menu.pm-topics .pm-topic {
+  align-items: flex-start;
+  border-radius: 4px;
+  color: #212121;
+  display: flex;
+  gap: 16px;
+  padding: 12px 18px;
+}
+.dropdown-menu.pm-topics .pm-topic:hover, .dropdown-menu.pm-topics .pm-topic:focus {
+  background-color: #f9f9f9;
+  color: #212121;
+  text-decoration: none;
+}
+
+.pm-topic__icon {
+  flex: none;
+  height: 25px;
+  margin-top: 2px;
+  width: 25px;
+}
+
+.pm-topic__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: normal;
+}
+
+.pm-topic__title {
+  font-weight: 600;
+}
+
+.pm-topic__text {
+  color: #6b6b6b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  .pm-support-bar .nav-wrapper-desktop {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+  }
+}
+.pm-support-bar .nav-wrapper-desktop .user-nav-list a {
+  color: #212121;
+  font-weight: 600;
+}
+.pm-support-bar .nav-wrapper-desktop .user-nav-list a:hover, .pm-support-bar .nav-wrapper-desktop .user-nav-list a:focus {
+  color: #6b6b6b;
+  text-decoration: none;
+}
+
+.pm-support-bar__search {
+  width: 256px;
+}
+.pm-support-bar__search .search {
+  border-color: #ddd;
+  border-radius: 4px;
+}
+.pm-support-bar__search .search input[type=search],
+.pm-support-bar__search .search .clear-button {
+  border-radius: 4px;
+  font-size: 12px;
+  height: 32px;
+}
+.pm-support-bar__search .search input[type=search] {
+  color: #212121;
+}
+.pm-support-bar__search .search-icon {
+  left: 10px;
+}
+[dir=ltr] .pm-support-bar__search .search input[type=search] {
+  padding-left: 28px;
+}
+
+.pm-support-bar .user-info > button {
+  color: #212121;
+  font-weight: 600;
+}
+.pm-support-bar .user-info > button:hover, .pm-support-bar .user-info > button:focus {
+  color: #6b6b6b;
+}
+
+.pm-language-selector {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+@media (min-width: 1160px) {
+  .pm-language-selector {
+    padding: 0;
+    width: 90%;
+  }
+}

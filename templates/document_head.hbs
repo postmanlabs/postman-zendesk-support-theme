@@ -1,4 +1,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<link rel="preconnect" href="https://voyager.postman.com" crossorigin />
+<!-- Postman fonts: Inter, Degular Display, IBM Plex Mono (not redistributed in this repo) -->
+<link rel="stylesheet" href="https://voyager.postman.com/font/fonts.css" />
 <!-- Make the translated search clear button label available for use in JS -->
 <!-- See buildClearSearchButton() in script.js -->
 <script type="text/javascript">window.searchClearButtonLabelLocalized = "{{t 'search_clear'}}";</script>
@@ -26,6 +29,17 @@
   }
 }
 </script>
+{{!--
+  Registers and hydrates <postman-navbar> and <postman-footer>. Version and
+  integrity hash must match the prerendered navbar in header.hbs. Placed before
+  the Copenhagen modules: module scripts run in document order, so the navbar
+  hydrates before the larger React bundles load.
+--}}
+<script
+  type="module"
+  src="https://global-navbar-footer.postman-account2009.workers.dev/3.1.1/global-navbar-footer.hydrate.js"
+  integrity="sha384-SnMyTBqWOjUT5I2ix9KCBpii76H1i3NK301lQUpji0rSRTCV9ZfkeoCoTqYlD566"
+  crossorigin="anonymous"></script>
 <script type="module">
   import { renderFlashNotifications } from "flash-notifications";
 

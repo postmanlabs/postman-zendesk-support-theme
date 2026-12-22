@@ -1,0 +1,164 @@
+/***** Postman global navbar + Support Center bar *****/
+
+// The shadow <nav> inside <postman-navbar> uses z-index 55, but the host had
+// no stacking context, so its mega-menus opened behind the sticky Support
+// Center bar. Give the host its own layer above the bar.
+postman-navbar {
+  display: block;
+  position: relative;
+  z-index: $pm-z-navbar;
+}
+
+// Full-width sticky strip; the Copenhagen .header inside stays centered.
+.pm-support-bar-wrap {
+  background-color: #fff;
+  border-bottom: 1px solid $pm-border;
+  position: sticky;
+  top: 0;
+  z-index: $pm-z-support-bar;
+}
+
+.header.pm-support-bar {
+  height: $pm-support-bar-height;
+}
+
+// "Support Center" topics menu
+.pm-support-bar__title {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: $pm-text;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: $pm-font-text;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 6px;
+  letter-spacing: -0.25px;
+  line-height: 1.4;
+  padding: 0;
+
+  &:hover {
+    color: $pm-text-muted;
+  }
+}
+
+.dropdown-menu.pm-topics {
+  border: 1px solid $pm-border-menu;
+  border-radius: $pm-radius-lg;
+  box-shadow: $pm-shadow-menu;
+  margin-top: 10px;
+  padding: 10px;
+  width: 520px;
+
+  @include mobile {
+    width: calc(100vw - 10%);
+  }
+}
+
+.dropdown-menu.pm-topics .pm-topic {
+  align-items: flex-start;
+  border-radius: $pm-radius;
+  color: $pm-text;
+  display: flex;
+  gap: 16px;
+  padding: 12px 18px;
+
+  &:hover,
+  &:focus {
+    background-color: $pm-bg-subtle;
+    color: $pm-text;
+    text-decoration: none;
+  }
+}
+
+.pm-topic__icon {
+  flex: none;
+  height: 25px;
+  margin-top: 2px;
+  width: 25px;
+}
+
+.pm-topic__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: normal;
+}
+
+.pm-topic__title {
+  font-weight: 600;
+}
+
+.pm-topic__text {
+  color: $pm-text-muted;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+// Right side: links, search, Ask AI, user menu
+.pm-support-bar .nav-wrapper-desktop {
+  @include desktop {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+  }
+
+  .user-nav-list a {
+    color: $pm-text;
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      color: $pm-text-muted;
+      text-decoration: none;
+    }
+  }
+}
+
+.pm-support-bar__search {
+  width: 256px;
+
+  .search {
+    border-color: $pm-border-strong;
+    border-radius: $pm-radius;
+  }
+
+  .search input[type="search"],
+  .search .clear-button {
+    border-radius: $pm-radius;
+    font-size: 12px;
+    height: 32px;
+  }
+
+  .search input[type="search"] {
+    color: $pm-text;
+  }
+
+  .search-icon {
+    left: 10px;
+  }
+
+  [dir="ltr"] & .search input[type="search"] {
+    padding-left: 28px;
+  }
+}
+
+.pm-support-bar .user-info > button {
+  color: $pm-text;
+  font-weight: 600;
+
+  &:hover,
+  &:focus {
+    color: $pm-text-muted;
+  }
+}
+
+// Language selector above <postman-footer> (only with multiple locales)
+.pm-language-selector {
+  @include max-width-container;
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
